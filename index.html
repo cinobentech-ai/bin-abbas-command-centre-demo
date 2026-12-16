@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="description" content="Independent concept demonstration by Cinoben Digitech – Bin Abbas Digital Campaign Command Centre (sample data only)" />
-  <title>Bin Abbas Digital Campaign Command Centre | Cinoben Digitech – Independent Concept</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Independent concept demonstration: campaign news, ADP manifesto themes and illustrative operations for the 2027 presidential election." />
+  <title>Campaign News &amp; Command Centre | Independent Concept</title>
   <style>
     :root {
       --charcoal: #1a1a1a;
@@ -391,6 +391,332 @@
       .disclaimer-banner { font-size: 0.75rem; padding: 8px 12px; }
       .stat-value { font-size: 1.55rem; }
     }
+
+    /* Campaign newsroom and leadership presentation */
+    :root {
+      --charcoal: #24231f;
+      --charcoal-2: #302e29;
+      --charcoal-3: #3b3831;
+      --cream: #f7f3e9;
+      --cream-dim: #d7d0c2;
+      --gold: #c5a45a;
+      --gold-hover: #d7b96f;
+      --gold-dim: #92763b;
+      --border: #e7e1d5;
+    }
+    html, body { background: #f4f1e9; color: var(--charcoal); }
+    .main { background: #f4f1e9; }
+    .topbar { background: #fff; color: var(--charcoal); border-color: var(--border); }
+    .page-title { color: var(--charcoal); }
+    .content { padding-top: 18px; }
+    .card {
+      background: #fff;
+      color: var(--charcoal);
+      border-color: var(--border);
+      box-shadow: 0 8px 24px rgba(43, 38, 27, 0.07);
+    }
+    .card-title { color: var(--charcoal); }
+    .card-sub, .stat-label, td { color: #716b60; }
+    th { background: #f5f1e8; color: #80652d; border-color: var(--border); }
+    td { border-color: var(--border); }
+    tr:hover td { background: #fbf9f4; }
+    .alert {
+      background: #fffaf0;
+      border-color: #e8d8ae;
+      color: #605947;
+    }
+    .form-group label, label { color: #625e55; }
+    input, select, textarea { background: #fff; color: var(--charcoal); border-color: var(--border); }
+    .btn-outline { color: var(--charcoal); border-color: #d9d1c2; }
+    .menu-toggle { color: var(--charcoal); border-color: var(--border); }
+    .ticker {
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--charcoal);
+      color: #fff;
+      border-radius: 9px;
+      margin: 0 0 18px;
+      min-height: 46px;
+    }
+    .ticker-label {
+      z-index: 1;
+      flex: 0 0 auto;
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      background: var(--gold);
+      color: #24231f;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 48s linear infinite;
+    }
+    .ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
+    .ticker-items {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding: 0 18px;
+      white-space: nowrap;
+      font-size: .84rem;
+    }
+    .ticker-items span::before { content: "◆"; color: var(--gold); margin-right: 10px; font-size: .65rem; }
+    @keyframes ticker-scroll { to { transform: translateX(-50%); } }
+    .leadership {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 24px;
+      align-items: center;
+      padding: clamp(24px, 5vw, 48px);
+      margin-bottom: 18px;
+      border-radius: 16px;
+      color: #fff;
+      background: radial-gradient(ellipse at 85% 20%, rgba(197,164,90,.2), transparent 38%), linear-gradient(120deg, #24231f, #37342d);
+      box-shadow: 0 14px 35px rgba(43, 38, 27, .16);
+    }
+    .leadership::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      right: -100px;
+      bottom: -180px;
+      border: 1px solid rgba(197,164,90,.35);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(197,164,90,.035), 0 0 0 58px rgba(197,164,90,.025);
+      pointer-events: none;
+    }
+    .eyebrow {
+      color: #dbc27f;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .leadership h1 {
+      max-width: 680px;
+      margin: 9px 0 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 500;
+      line-height: 1.08;
+    }
+    .leadership-intro { max-width: 600px; color: #e0dbd0; font-size: .95rem; }
+    .leadership-names { display: grid; gap: 12px; position: relative; z-index: 1; }
+    .leader {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 11px;
+      background: rgba(255,255,255,.055);
+    }
+    .leader-mark {
+      flex: 0 0 46px;
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(197,164,90,.17);
+      color: #e5ca85;
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+    }
+    .leader strong { display: block; color: #fff; font-size: 1.12rem; }
+    .leader span:last-child { display: block; color: #d8d1c4; font-size: .79rem; }
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin: 27px 0 14px;
+    }
+    .section-heading h2 {
+      color: var(--charcoal);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.45rem, 2.3vw, 2rem);
+      font-weight: 500;
+    }
+    .section-heading p { color: #716b60; font-size: .82rem; }
+    .news-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .news-card {
+      min-height: 158px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #fff;
+      box-shadow: 0 6px 18px rgba(43, 38, 27, .045);
+    }
+    .news-icon {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      margin-bottom: 14px;
+      border-radius: 9px;
+      background: #f6f0e1;
+      color: #92763b;
+      font-size: 1.05rem;
+    }
+    .news-card h3 { color: var(--charcoal); font-size: .97rem; line-height: 1.35; }
+    .news-card p { margin-top: 7px; color: #716b60; font-size: .78rem; line-height: 1.5; }
+    .news-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(250px, .8fr); gap: 16px; }
+    .updates-list { display: grid; gap: 0; list-style: none; }
+    .updates-list li { padding: 13px 0; border-bottom: 1px solid var(--border); color: #605b52; font-size: .86rem; }
+    .updates-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .updates-list strong { display: block; color: var(--charcoal); font-size: .88rem; }
+    .policy-foundations { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 18px 0 26px; }
+    .foundation {
+      padding: 19px;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .foundation-icon { color: #92763b; font-size: 1.35rem; }
+    .foundation h3 { margin: 10px 0 5px; font-size: 1rem; }
+    .foundation p { color: #716b60; font-size: .8rem; }
+    .policy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .policy-item { display: flex; gap: 12px; padding: 16px; border-radius: 9px; background: #fff; border: 1px solid var(--border); }
+    .policy-item .news-icon { flex: 0 0 36px; margin: 0; }
+    .policy-item h3 { font-size: .92rem; color: var(--charcoal); }
+    .policy-item p { margin-top: 4px; color: #716b60; font-size: .78rem; }
+    .press-release {
+      margin-top: 24px;
+      padding: 20px;
+      border-left: 4px solid var(--gold);
+      border-radius: 0 9px 9px 0;
+      background: #fff;
+      color: #605b52;
+      font-size: .86rem;
+    }
+    .press-release strong { display: block; color: var(--charcoal); }
+    .press-release .source-link { display: inline-block; margin-top: 10px; color: #80652d; font-weight: 700; }
+    .source-note { margin-top: 8px; color: #716b60; font-size: .76rem; }
+    :root {
+      --navy: #18334c;
+      --navy-bright: #315f7b;
+      --emerald: #26775c;
+      --emerald-bright: #3a9975;
+      --terracotta: #b65c42;
+      --plum: #765078;
+      --sky: #e7f0f4;
+      --sage: #e8f2eb;
+      --peach: #fbede5;
+      --lavender: #f1eaf3;
+    }
+    .ticker { background: linear-gradient(100deg, #1d2730, var(--navy), #244b55); }
+    .ticker-label { background: linear-gradient(135deg, #d8b761, #c99a48); }
+    .ticker-items span::before { color: #e2bd65; }
+    .leadership {
+      background:
+        radial-gradient(ellipse at 82% 18%, rgba(52,137,123,.48), transparent 34%),
+        radial-gradient(ellipse at 13% 100%, rgba(182,92,66,.23), transparent 35%),
+        linear-gradient(115deg, #202623 0%, #18334c 58%, #1d4c50 100%);
+    }
+    .leadership::after { border-color: rgba(224,190,111,.42); }
+    .eyebrow { color: #e6c876; }
+    .leader-mark { background: linear-gradient(145deg, rgba(210,172,86,.32), rgba(58,153,117,.3)); color: #f0d78f; }
+    .leader:first-child .leader-mark { box-shadow: inset 0 0 0 1px rgba(220,184,99,.38); }
+    .leader:last-child .leader-mark { box-shadow: inset 0 0 0 1px rgba(86,177,142,.42); }
+    .sample-badge {
+      background: #f7f0df;
+      color: #80652d;
+      border-color: #e3d2a7;
+    }
+    .news-grid .news-card {
+      position: relative;
+      overflow: hidden;
+      border-top: 3px solid var(--card-accent, var(--gold));
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .news-grid .news-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(34, 48, 56, .12);
+    }
+    .news-grid .news-card:nth-child(4n+1) { --card-accent: var(--gold); }
+    .news-grid .news-card:nth-child(4n+2) { --card-accent: var(--navy-bright); }
+    .news-grid .news-card:nth-child(4n+3) { --card-accent: var(--emerald-bright); }
+    .news-grid .news-card:nth-child(4n) { --card-accent: var(--terracotta); }
+    .news-card:nth-child(4n+1) .news-icon { background: #f8f0db; color: #9a7629; }
+    .news-card:nth-child(4n+2) .news-icon { background: var(--sky); color: var(--navy-bright); }
+    .news-card:nth-child(4n+3) .news-icon { background: var(--sage); color: var(--emerald); }
+    .news-card:nth-child(4n) .news-icon { background: var(--peach); color: var(--terracotta); }
+    .news-layout > aside.card {
+      background: linear-gradient(150deg, #fff 30%, #f3f7f5);
+      border-color: #dce8e1;
+    }
+    .news-layout > aside .card-header > .news-icon {
+      background: var(--sage);
+      color: var(--emerald);
+    }
+    .updates-list li { position: relative; padding-left: 14px; }
+    .updates-list li::before {
+      content: "";
+      position: absolute;
+      top: 20px;
+      left: 0;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+    }
+    .updates-list li:nth-child(2)::before { background: var(--navy-bright); }
+    .updates-list li:nth-child(3)::before { background: var(--terracotta); }
+    .updates-list li:nth-child(4)::before { background: var(--gold); }
+    .foundation:nth-child(4n+1) { border-top-color: var(--gold); background: linear-gradient(160deg, #fff 55%, #fbf7eb); }
+    .foundation:nth-child(4n+2) { border-top-color: var(--navy-bright); background: linear-gradient(160deg, #fff 55%, #f0f5f7); }
+    .foundation:nth-child(4n+3) { border-top-color: var(--emerald); background: linear-gradient(160deg, #fff 55%, #f0f6f1); }
+    .foundation:nth-child(4n) { border-top-color: var(--terracotta); background: linear-gradient(160deg, #fff 55%, #fbf2ee); }
+    .foundation:nth-child(4n+1) .foundation-icon { color: #a17d2f; }
+    .foundation:nth-child(4n+2) .foundation-icon { color: var(--navy-bright); }
+    .foundation:nth-child(4n+3) .foundation-icon { color: var(--emerald); }
+    .foundation:nth-child(4n) .foundation-icon { color: var(--terracotta); }
+    .policy-item { transition: border-color .18s ease, transform .18s ease; }
+    .policy-item:hover { transform: translateX(3px); border-color: #c9d8da; }
+    .policy-item:nth-child(4n+1) .news-icon { background: var(--sky); color: var(--navy-bright); }
+    .policy-item:nth-child(4n+2) .news-icon { background: #f8f0db; color: #9a7629; }
+    .policy-item:nth-child(4n+3) .news-icon { background: var(--sage); color: var(--emerald); }
+    .policy-item:nth-child(4n) .news-icon { background: var(--peach); color: var(--terracotta); }
+    .press-release { background: linear-gradient(110deg, #fff 55%, #f6f2e8); }
+    .press-release .source-link { color: var(--navy-bright); }
+    .grid-4 > .card:nth-child(4n+1) { border-top: 3px solid var(--gold); }
+    .grid-4 > .card:nth-child(4n+2) { border-top: 3px solid var(--navy-bright); }
+    .grid-4 > .card:nth-child(4n+3) { border-top: 3px solid var(--emerald); }
+    .grid-4 > .card:nth-child(4n) { border-top: 3px solid var(--terracotta); }
+    .btn-gold { background: linear-gradient(135deg, #d7b85f, #bd9143); }
+    .btn-gold:hover { background: linear-gradient(135deg, #e3c875, #c99d50); }
+    @media (max-width: 1050px) {
+      .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .policy-foundations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      .leadership { grid-template-columns: 1fr; }
+      .leadership-names { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .news-layout { grid-template-columns: 1fr; }
+      .sidebar { top: 49px; }
+    }
+    @media (max-width: 540px) {
+      .leadership { padding: 24px 18px; }
+      .leadership-names, .news-grid, .policy-foundations, .policy-grid { grid-template-columns: 1fr; }
+      .section-heading { align-items: start; flex-direction: column; gap: 4px; }
+      .ticker-label { padding: 0 10px; font-size: .64rem; }
+      .ticker-items { gap: 18px; font-size: .76rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
   </style>
 </head>
 <body>
@@ -415,7 +741,13 @@
 
       <nav class="nav">
         <div class="nav-item active" data-section="overview" onclick="showSection('overview')">
-          <span class="nav-icon">◉</span> National Overview
+          <span class="nav-icon">◉</span> Command Centre
+        </div>
+        <div class="nav-item" data-section="news" onclick="showSection('news')">
+          <span class="nav-icon">▤</span> Campaign News
+        </div>
+        <div class="nav-item" data-section="manifesto" onclick="showSection('manifesto')">
+          <span class="nav-icon">✦</span> ADP Manifesto
         </div>
         <div class="nav-item" data-section="structures" onclick="showSection('structures')">
           <span class="nav-icon">☰</span> State &amp; LGA Structures
@@ -445,17 +777,87 @@
       <header class="topbar">
         <div class="topbar-left">
           <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Menu">☰</button>
-          <div class="page-title" id="pageTitle">National Overview</div>
+          <div class="page-title" id="pageTitle">Campaign Command Centre</div>
         </div>
         <span class="sample-badge">SAMPLE DATA ONLY</span>
       </header>
 
       <div class="content">
+        <div class="ticker" role="region" aria-label="Campaign policy headlines">
+          <span class="ticker-label">Headlines</span>
+          <div class="ticker-track" aria-hidden="true">
+            <div class="ticker-items">
+              <span>ADP Presents “The New Nigeria Manifesto”</span>
+              <span>National Security &amp; proposed security leadership response</span>
+              <span>Monetary Discipline &amp; Economic Reform</span>
+              <span>Land Reform &amp; Secure Property Ownership</span>
+              <span>Business Regulation &amp; Economic Freedom</span>
+              <span>Food Security, Power &amp; Energy</span>
+              <span>Education &amp; Transportation</span>
+              <span>National Unity &amp; Equal Citizenship</span>
+            </div>
+            <div class="ticker-items">
+              <span>ADP Presents “The New Nigeria Manifesto”</span>
+              <span>National Security &amp; proposed security leadership response</span>
+              <span>Monetary Discipline &amp; Economic Reform</span>
+              <span>Land Reform &amp; Secure Property Ownership</span>
+              <span>Business Regulation &amp; Economic Freedom</span>
+              <span>Food Security, Power &amp; Energy</span>
+              <span>Education &amp; Transportation</span>
+              <span>National Unity &amp; Equal Citizenship</span>
+            </div>
+          </div>
+        </div>
 
         <!-- ========== 01 NATIONAL OVERVIEW ========== -->
         <section class="section active" id="overview">
+          <div class="leadership">
+            <div>
+              <div class="eyebrow">Leadership • ADP 2027</div>
+              <h1>A New Nigeria, shaped by the ADP’s four foundations.</h1>
+              <p class="leadership-intro">Campaign news, manifesto priorities and an independent concept view of campaign operations.</p>
+            </div>
+            <div class="leadership-names" aria-label="ADP 2027 candidates">
+              <div class="leader">
+                <span class="leader-mark" aria-hidden="true">AB</span>
+                <div><strong>Ambassador Aliyu Bin Abbas</strong><span>Presidential Candidate, ADP 2027</span></div>
+              </div>
+              <div class="leader">
+                <span class="leader-mark" aria-hidden="true">CI</span>
+                <div><strong>Hon. Chinazam Ike</strong><span>Vice-Presidential Candidate, ADP 2027</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="news-layout">
+            <div>
+              <div class="section-heading">
+                <div><h2>Campaign News &amp; Priorities</h2><p>Policy topics attributed to ADP; static editorial content, not live updates.</p></div>
+                <span class="sample-badge">POLICY AGENDA</span>
+              </div>
+              <div class="news-grid">
+                <article class="news-card"><div class="news-icon" aria-hidden="true">✦</div><h3>The New Nigeria Manifesto</h3><p>ADP presents “The New Nigeria Manifesto” and its four foundations.</p></article>
+                <article class="news-card"><div class="news-icon" aria-hidden="true">⬡</div><h3>National Security</h3><p>National security and the proposed security leadership response.</p></article>
+                <article class="news-card"><div class="news-icon" aria-hidden="true">◉</div><h3>Economic Reform</h3><p>Monetary discipline and economic reform.</p></article>
+                <article class="news-card"><div class="news-icon" aria-hidden="true">⌂</div><h3>Land &amp; Ownership</h3><p>Land reform and secure property ownership.</p></article>
+              </div>
+            </div>
+            <aside class="card">
+              <div class="card-header"><div><div class="card-title">Latest Updates</div><div class="card-sub">Static policy topics • no live feed</div></div><span class="news-icon" aria-hidden="true">↗</span></div>
+              <ul class="updates-list">
+                <li><strong>Business Regulation</strong>Economic freedom and effective regulation.</li>
+                <li><strong>Food, Power &amp; Energy</strong>Food security, power and energy.</li>
+                <li><strong>Education &amp; Transportation</strong>Priorities named in the ADP release.</li>
+                <li><strong>National Unity</strong>Equal citizenship and national unity.</li>
+              </ul>
+            </aside>
+          </div>
+
+          <div class="section-heading">
+            <div><h2>Operations Snapshot</h2><p>All sample statistics and operational records below are illustrative and are not live campaign data.</p></div>
+          </div>
           <div class="alert">
-            <strong>Concept note:</strong> This is a high-level operational view for demonstration. All numbers and names are fictional and for illustration only.
+            <strong>Concept note:</strong> This is an independent high-level operational view for demonstration. Figures, names and records are sample-only; the dashboard does not receive live campaign data.
           </div>
 
           <div class="grid grid-4" style="margin-bottom:20px;">
@@ -593,6 +995,66 @@
                 </table>
               </div>
             </div>
+          </div>
+        </section>
+
+        <!-- ========== CAMPAIGN NEWS ========== -->
+        <section class="section" id="news">
+          <div class="section-heading">
+            <div><h2>Campaign News &amp; Headlines</h2><p>Policy themes from an ADP press release; no publication date was supplied.</p></div>
+            <span class="sample-badge">STATIC CONTENT • NOT A LIVE FEED</span>
+          </div>
+          <div class="news-grid">
+            <article class="news-card"><div class="news-icon" aria-hidden="true">✦</div><h3>ADP Presents “The New Nigeria Manifesto”</h3><p>The manifesto is presented as a proposal grounded in four foundations: Ownership, Monetary Policy, Fiscal Policy and Effective Regulation.</p></article>
+            <article class="news-card"><div class="news-icon" aria-hidden="true">⬡</div><h3>National Security</h3><p>National security and the proposed security leadership response.</p></article>
+            <article class="news-card"><div class="news-icon" aria-hidden="true">◉</div><h3>Monetary Discipline &amp; Economic Reform</h3><p>Monetary discipline and economic reform are identified as policy priorities.</p></article>
+            <article class="news-card"><div class="news-icon" aria-hidden="true">⌂</div><h3>Land Reform &amp; Secure Property Ownership</h3><p>Land reform and secure property ownership are identified as policy priorities.</p></article>
+            <article class="news-card"><div class="news-icon" aria-hidden="true">↗</div><h3>Business Regulation &amp; Economic Freedom</h3><p>Business regulation and economic freedom are identified as policy priorities.</p></article>
+            <article class="news-card"><div class="news-icon" aria-hidden="true">◇</div><h3>Food Security, Power &amp; Energy</h3><p>Food security, power and energy are identified as policy priorities.</p></article>
+            <article class="news-card"><div class="news-icon" aria-hidden="true">▤</div><h3>Education &amp; Transportation</h3><p>Education and transportation are identified as policy priorities.</p></article>
+            <article class="news-card"><div class="news-icon" aria-hidden="true">◎</div><h3>National Unity &amp; Equal Citizenship</h3><p>National unity and equal citizenship are identified as policy priorities.</p></article>
+          </div>
+          <div class="press-release">
+            <span class="sample-badge">ADP PRESS RELEASE</span>
+            <strong style="margin-top:12px;">Gimba Umar</strong>
+            Director of Media and Strategic Communications<br>
+            Action Democratic Party (ADP)
+            <a class="source-link" href="https://blueprint.ng/2027-presidencial-election-adp-candidate-abbas-picks-running-mate/" target="_blank" rel="noopener noreferrer">Read the source coverage ↗</a>
+            <div class="source-note">The press release publication date was not supplied. No date is inferred here.</div>
+          </div>
+        </section>
+
+        <!-- ========== ADP MANIFESTO ========== -->
+        <section class="section" id="manifesto">
+          <div class="section-heading">
+            <div><h2>The New Nigeria Proposal: An Aliyu Bin Abbas and ADP Manifesto</h2><p>Proposal and policy priorities attributed to the Action Democratic Party (ADP).</p></div>
+            <span class="sample-badge">ADP POLICY PROPOSAL</span>
+          </div>
+          <div class="policy-foundations">
+            <article class="foundation"><span class="foundation-icon" aria-hidden="true">⌂</span><h3>Ownership</h3><p>Land reform and secure property ownership.</p></article>
+            <article class="foundation"><span class="foundation-icon" aria-hidden="true">◉</span><h3>Monetary Policy</h3><p>Monetary discipline and economic reform.</p></article>
+            <article class="foundation"><span class="foundation-icon" aria-hidden="true">▤</span><h3>Fiscal Policy</h3><p>A named foundation of the ADP proposal.</p></article>
+            <article class="foundation"><span class="foundation-icon" aria-hidden="true">⚖</span><h3>Effective Regulation</h3><p>Business regulation and economic freedom.</p></article>
+          </div>
+          <div class="section-heading">
+            <div><h2>Policy Priorities</h2><p>Topics are presented as stated; no additional policy detail has been inferred.</p></div>
+          </div>
+          <div class="policy-grid">
+            <article class="policy-item"><span class="news-icon" aria-hidden="true">⬡</span><div><h3>National Security</h3><p>National security and the proposed security leadership response.</p></div></article>
+            <article class="policy-item"><span class="news-icon" aria-hidden="true">◉</span><div><h3>Monetary Discipline and Economic Reform</h3><p>Monetary discipline and economic reform.</p></div></article>
+            <article class="policy-item"><span class="news-icon" aria-hidden="true">⌂</span><div><h3>Land Reform and Secure Property Ownership</h3><p>Land reform and secure property ownership.</p></div></article>
+            <article class="policy-item"><span class="news-icon" aria-hidden="true">↗</span><div><h3>Business Regulation and Economic Freedom</h3><p>Business regulation and economic freedom.</p></div></article>
+            <article class="policy-item"><span class="news-icon" aria-hidden="true">◇</span><div><h3>Food Security, Power and Energy</h3><p>Food security, power and energy.</p></div></article>
+            <article class="policy-item"><span class="news-icon" aria-hidden="true">▤</span><div><h3>Education and Transportation</h3><p>Education and transportation.</p></div></article>
+            <article class="policy-item"><span class="news-icon" aria-hidden="true">◎</span><div><h3>National Unity and Equal Citizenship</h3><p>National unity and equal citizenship.</p></div></article>
+          </div>
+          <div class="press-release">
+            <span class="sample-badge">ADP PRESS RELEASE</span>
+            <strong style="margin-top:12px;">Gimba Umar</strong>
+            Director of Media and Strategic Communications<br>
+            Action Democratic Party (ADP)
+            <a class="source-link" href="https://blueprint.ng/2027-presidencial-election-adp-candidate-abbas-picks-running-mate/" target="_blank" rel="noopener noreferrer">Source: Blueprint coverage ↗</a>
+            <div class="source-note">Publication date not supplied. This is a static concept page and is not connected to a live campaign feed.</div>
           </div>
         </section>
 
@@ -887,8 +1349,8 @@
 
           <div class="card">
             <div class="card-title" style="margin-bottom:10px;">Sample Activity Report Preview</div>
-            <p style="font-size:0.85rem;color:var(--cream-dim);margin-bottom:12px;">
-              <strong style="color:var(--cream);">14 Dec – Volunteer Training (FCT)</strong><br>
+            <p style="font-size:0.85rem;color:#716b60;margin-bottom:12px;">
+              <strong style="color:var(--charcoal);">14 Dec – Volunteer Training (FCT)</strong><br>
               Session covered onboarding procedures, code of conduct and reporting channels.
               45 participants. Materials distributed. Follow-up scheduled for next week.
               <br><em style="font-size:0.78rem;">(This is fictional sample text for demonstration.)</em>
@@ -1097,7 +1559,9 @@
   <script>
     // Navigation
     const titles = {
-      overview: 'National Overview',
+      overview: 'Campaign Command Centre',
+      news: 'Campaign News',
+      manifesto: 'The New Nigeria Proposal',
       structures: 'State & LGA Structures',
       coordinators: 'Coordinators & Volunteers',
       activities: 'Campaign Activities',
