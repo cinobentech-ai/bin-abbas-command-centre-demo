@@ -66,13 +66,12 @@
     { id: "demo-skills", title: "Skills-sharing session", description: "An example of a peer learning activity. No event has been scheduled.", category: "Skills development", activity_date: "", location: "", image_url: "", is_demo: true },
     { id: "demo-network", title: "Youth networking", description: "An example of a community networking activity. No event has been scheduled.", category: "Networking", activity_date: "", location: "", image_url: "", is_demo: true }
   ];
-  const featureCopy = [
-    ["Youth networking", "Meet young people nearby, share ideas and build lasting connections.", "◎"],
-    ["Skills development", "Learn something useful through practical workshops and peer exchange.", "↗"],
-    ["Community service", "Turn care into action through volunteer and humanitarian initiatives.", "♡"],
-    ["Education & workshops", "Discover learning opportunities and opportunities to teach.", "▤"],
-    ["Leadership conversations", "Take part in thoughtful discussions about leadership and service.", "◉"],
-    ["Youth-led ideas", "Start small, find collaborators and make a positive local contribution.", "✦"]
+  const programmeCards = [
+    { title: "The Conversation", description: "Youth listening sessions, debates and current affairs—from education and jobs to AI, transport, healthcare and safety.", target: "conversation", tone: "conversation", icon: '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0M19 8h3m-1.5-1.5v3"/>' },
+    { title: "The Meet-up", description: "Youth networking, campus visits, state and LGA gatherings, cultural events and inter-community exchanges.", target: "meetups", tone: "meetup", icon: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01"/>' },
+    { title: "Skills & Opportunities", description: "Digital and vocational skills, apprenticeships, career development, entrepreneurship and education.", target: "opportunities", tone: "skills", icon: '<path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/><path d="M19 14v4M17 16h4"/>' },
+    { title: "Community Action", description: "One Drop of Kindness, volunteering, community service, humanitarian work and health partnerships.", target: "activities", tone: "action", icon: '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/>' },
+    { title: "Women’s Safety & Support", description: "Safety awareness, safer events, optional support sessions and confidential safeguarding information.", target: "women-support", tone: "safety", icon: '<path d="M12 22v-4m-7 4h14M12 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M12 8v4m0 3h.01"/>' }
   ];
   const imageTone = ["", "visual-blue", "visual-gold", "visual-orange"];
   const imageSymbol = ["✦", "◉", "↗", "▤"];
@@ -102,7 +101,11 @@
   let news = [...seedNews];
   let events = [...demoEvents];
   let activities = [...demoActivities];
+  let discussionSessions = [];
+  let opportunities = [];
+  let safetyResources = [];
   let groups = [];
+  let adminRoles = { admin: false, safeguarding: false };
   let stats = { registered_members: null, active_volunteers: null, completed_activities: null, state_groups: null, lga_groups: null };
   let eventMode = "upcoming";
   let newsCategory = "all";
@@ -162,12 +165,41 @@
       const text = `${item.title} ${item.summary} ${item.publisher || ""}`.toLowerCase();
       return item.published !== false && categoryMatch && text.includes(search);
     });
-    el("homeNews").innerHTML = news.filter((item) => item.published !== false).slice(0, 3).map((item, i) => makeNewsCard(item, i)).join("");
+    const published = news.filter((item) => item.published !== false);
+    const latest = published.slice(0, 3);
+    const announcements = published.filter((item) => item.category === "Announcement").slice(0, 3);
+    el("homeNews").innerHTML = latest.map((item, i) => makeNewsCard(item, i)).join("");
+    el("homeNewsEmpty").hidden = latest.length > 0;
+    el("homeAnnouncements").innerHTML = announcements.map((item, i) => makeNewsCard(item, i)).join("");
+    el("homeAnnouncementsEmpty").hidden = announcements.length > 0;
     el("newsList").innerHTML = filtered.map((item, i) => makeNewsCard(item, i, true)).join("");
     el("newsEmpty").hidden = filtered.length !== 0;
     const headlines = news.filter((item) => item.published !== false).slice(0, 5).map((item) => item.title);
     const content = headlines.length ? headlines : ["Community updates will appear here"];
     el("tickerTrack").innerHTML = `<div class="ticker-items">${content.map((title) => `<span>${esc(title)}</span>`).join("")}</div><div class="ticker-items" aria-hidden="true">${content.map((title) => `<span>${esc(title)}</span>`).join("")}</div>`;
+  }
+
+  function makeEventCard(event, registrationEnabled = true) {
+    const date = event.event_date ? new Date(`${event.event_date}T00:00:00`) : null;
+    const day = date && !Number.isNaN(date.valueOf()) ? new Intl.DateTimeFormat("en-GB", { day: "2-digit" }).format(date) : "—";
+    const month = date && !Number.isNaN(date.valueOf()) ? new Intl.DateTimeFormat("en-GB", { month: "short" }).format(date) : "TBA";
+    const location = [event.venue, event.state, event.lga].filter(Boolean).join(" · ");
+    const meeting = validUrl(event.online_url);
+    const registration = !registrationEnabled
+      ? `<span class="tag">Session information</span>`
+      : event.status !== "upcoming"
+      ? `<span class="tag">${esc(event.status === "completed" ? "Completed" : "Registration unavailable")}</span>`
+      : event.is_demo || !liveData
+      ? `<button class="button button-outline" data-registration-disabled>Registration setup needed</button>`
+      : `<button class="button button-green" data-rsvp="${esc(event.id)}">RSVP <span>→</span></button>`;
+    return `<article class="event-card">
+      <div class="date-tile"><strong>${esc(day)}</strong><span>${esc(month)}</span></div>
+      <div><div class="news-meta"><span class="tag">${esc(event.category || "Meet-up")}</span>${event.is_demo ? `<span class="tag demo-tag">Demonstration</span>` : ""}<span>${esc(event.status || "upcoming")}</span></div>
+        <h3>${esc(event.title)}</h3><p>${esc(event.description)}</p>
+        <div class="event-details"><span>◷ ${esc(event.event_time || "Time to be confirmed")}</span><span>⌖ ${esc(location || "Location to be confirmed")}</span>${event.organiser ? `<span>◎ ${esc(event.organiser)}</span>` : ""}</div>
+        ${event.safety_info || event.safety_contact || event.venue_arrangements ? `<div class="event-safety"><strong>Event safety</strong>${event.safety_info ? `<p>${esc(event.safety_info)}</p>` : ""}${event.venue_arrangements ? `<p>${esc(event.venue_arrangements)}</p>` : ""}${event.safety_contact ? `<p>Designated event contact: ${esc(event.safety_contact)}</p>` : ""}</div>` : ""}
+        <div class="event-footer"><small>${event.is_demo ? "ILLUSTRATIVE LISTING" : "PUBLISHED EVENT"}</small>${meeting && liveData ? `<a class="read-link" href="${esc(meeting)}" target="_blank" rel="noopener noreferrer">Join online ↗</a>` : registration}</div>
+      </div></article>`;
   }
 
   function renderEvents() {
@@ -180,26 +212,12 @@
       const upcoming = event.status !== "completed" && (!event.event_date || new Date(`${event.event_date}T00:00:00`) >= today);
       return eventMode === "upcoming" ? upcoming : !upcoming;
     });
-    el("eventGrid").innerHTML = visible.map((event) => {
-      const date = event.event_date ? new Date(`${event.event_date}T00:00:00`) : null;
-      const day = date && !Number.isNaN(date.valueOf()) ? new Intl.DateTimeFormat("en-GB", { day: "2-digit" }).format(date) : "—";
-      const month = date && !Number.isNaN(date.valueOf()) ? new Intl.DateTimeFormat("en-GB", { month: "short" }).format(date) : "TBA";
-      const location = [event.venue, event.state, event.lga].filter(Boolean).join(" · ");
-      const meeting = validUrl(event.online_url);
-      const registration = event.status !== "upcoming"
-        ? `<span class="tag">${esc(event.status === "completed" ? "Completed" : "Registration unavailable")}</span>`
-        : event.is_demo || !liveData
-        ? `<button class="button button-outline" data-registration-disabled>Registration setup needed</button>`
-        : `<button class="button button-green" data-rsvp="${esc(event.id)}">RSVP <span>→</span></button>`;
-      return `<article class="event-card">
-        <div class="date-tile"><strong>${esc(day)}</strong><span>${esc(month)}</span></div>
-        <div><div class="news-meta"><span class="tag">${esc(event.category || "Meet-up")}</span>${event.is_demo ? `<span class="tag demo-tag">Demonstration</span>` : ""}<span>${esc(event.status || "upcoming")}</span></div>
-          <h3>${esc(event.title)}</h3><p>${esc(event.description)}</p>
-          <div class="event-details"><span>◷ ${esc(event.event_time || "Time to be confirmed")}</span><span>⌖ ${esc(location || "Location to be confirmed")}</span>${event.organiser ? `<span>◎ ${esc(event.organiser)}</span>` : ""}</div>
-          <div class="event-footer"><small>${event.is_demo ? "ILLUSTRATIVE LISTING" : "PUBLISHED EVENT"}</small>${meeting && liveData ? `<a class="read-link" href="${esc(meeting)}" target="_blank" rel="noopener noreferrer">Join online ↗</a>` : registration}</div>
-        </div></article>`;
-    }).join("");
+    el("eventGrid").innerHTML = visible.map(makeEventCard).join("");
     el("eventsEmpty").hidden = visible.length > 0;
+    const upcoming = events.filter((event) => event.published !== false && event.status === "upcoming" && (!event.event_date || new Date(`${event.event_date}T00:00:00`) >= today))
+      .sort((a, b) => (a.event_date || "").localeCompare(b.event_date || "")).slice(0, 2);
+    el("homeEvents").innerHTML = upcoming.map(makeEventCard).join("");
+    el("homeEventsEmpty").hidden = upcoming.length > 0;
     const listedMeetups = events.filter((event) => event.published !== false && event.status === "upcoming" && !event.is_demo).length;
     el("statMeetups").textContent = !liveData ? "—" : stats.upcoming_meetups == null ? String(listedMeetups) : Number(stats.upcoming_meetups).toLocaleString();
     renderCalendar(visible);
@@ -212,14 +230,39 @@
 
   function renderActivities() {
     const filter = el("activityFilter").value;
-    const filtered = activities.filter((activity) => activity.published !== false && (filter === "all" || activity.category === filter));
-    el("activityGrid").innerHTML = filtered.map((activity, index) => {
+    const published = activities.filter((activity) => activity.published !== false && (filter === "all" || activity.category === filter) &&
+      (!activity.health_related || (activity.health_provider_verified && activity.health_provider_license && activity.health_safeguards)));
+    const activityCard = (activity, index) => {
       const image = validUrl(activity.image_url);
       const art = image ? `<img src="${esc(image)}" alt="" loading="lazy">` : `<span class="activity-symbol">${["✦", "↗", "◎"][index % 3]}</span>`;
       const date = activity.activity_date ? formatDate(activity.activity_date) : activity.is_demo ? "Illustrative example" : "Date not supplied";
-      return `<article class="activity-card"><div class="activity-visual">${art}</div><div class="activity-content"><div class="news-meta"><span class="tag">${esc(activity.category || "Community")}</span>${activity.is_demo ? `<span class="tag demo-tag">Demonstration</span>` : ""}<span>${esc(date)}</span></div><h3>${esc(activity.title)}</h3><p>${esc(activity.description)}</p>${activity.location ? `<span class="read-link">⌖ ${esc(activity.location)}</span>` : ""}</div></article>`;
-    }).join("");
-    el("activitiesEmpty").hidden = filtered.length > 0;
+      return `<article class="activity-card"><div class="activity-visual">${art}</div><div class="activity-content"><div class="news-meta"><span class="tag">${esc(activity.category || "Community")}</span>${activity.is_demo ? `<span class="tag demo-tag">Demonstration</span>` : ""}<span>${esc(date)}</span></div><h3>${esc(activity.title)}</h3><p>${esc(activity.description)}</p><div class="listing-details">${activity.location ? `<span><strong>Location</strong>${esc(activity.location)}</span>` : ""}${activity.organiser ? `<span><strong>Organiser</strong>${esc(activity.organiser)}</span>` : ""}${activity.participation_requirements ? `<span><strong>Participation</strong>${esc(activity.participation_requirements)}</span>` : ""}</div></div></article>`;
+    };
+    el("activityGrid").innerHTML = published.map(activityCard).join("");
+    const recent = [...activities].filter((activity) => activity.published !== false &&
+      (!activity.health_related || (activity.health_provider_verified && activity.health_provider_license && activity.health_safeguards)))
+      .sort((a, b) => (b.activity_date || "").localeCompare(a.activity_date || "")).slice(0, 3);
+    el("homeActivities").innerHTML = recent.map(activityCard).join("");
+    el("homeActivitiesEmpty").hidden = recent.length > 0;
+    el("activitiesEmpty").hidden = published.length > 0;
+  }
+
+  function renderDiscussions() {
+    const published = discussionSessions.filter((session) => session.published !== false);
+    el("discussionGrid").innerHTML = published.map((session) => makeEventCard(session, false)).join("");
+    el("discussionsEmpty").hidden = published.length > 0;
+  }
+
+  function renderOpportunities() {
+    const published = opportunities.filter((opportunity) => opportunity.published !== false);
+    el("opportunityGrid").innerHTML = published.map((opportunity) => `<article class="activity-card opportunity-card"><div class="activity-content"><div class="news-meta"><span class="tag">${esc(opportunity.category)}</span>${opportunity.deadline ? `<span>Apply by ${esc(formatDate(opportunity.deadline))}</span>` : ""}</div><h3>${esc(opportunity.title)}</h3><p>${esc(opportunity.description)}</p><div class="listing-details">${opportunity.provider ? `<span><strong>Provider</strong>${esc(opportunity.provider)}</span>` : ""}${opportunity.location ? `<span><strong>Location</strong>${esc(opportunity.location)}</span>` : ""}${opportunity.requirements ? `<span><strong>Requirements</strong>${esc(opportunity.requirements)}</span>` : ""}</div>${validUrl(opportunity.application_url) ? `<a class="read-link" href="${esc(validUrl(opportunity.application_url))}" target="_blank" rel="noopener noreferrer">More information ↗</a>` : ""}</div></article>`).join("");
+    el("opportunitiesEmpty").hidden = published.length > 0;
+  }
+
+  function renderSafetyResources() {
+    const published = safetyResources.filter((resource) => resource.published && resource.verified && resource.verified_at);
+    el("supportResources").innerHTML = published.map((resource) => `<article class="support-card"><span class="tag">${resource.is_emergency ? "Verified emergency contact" : "Verified support resource"}</span><h3>${esc(resource.organisation)}</h3><p>${esc(resource.description)}</p><dl>${resource.location_scope ? `<div><dt>For</dt><dd>${esc(resource.location_scope)}</dd></div>` : ""}${resource.contact_details ? `<div><dt>Contact</dt><dd>${esc(resource.contact_details)}</dd></div>` : ""}</dl>${validUrl(resource.resource_url) ? `<a class="read-link" href="${esc(validUrl(resource.resource_url))}" target="_blank" rel="noopener noreferrer">Visit resource ↗</a>` : ""}<small>Verified ${esc(formatDate(resource.verified_at))}</small></article>`).join("");
+    el("supportResourcesEmpty").hidden = published.length > 0;
   }
 
   function renderGroups() {
@@ -250,7 +293,11 @@
   }
 
   function renderHomeFeatures() {
-    el("homeFeatures").innerHTML = featureCopy.map(([title, description, symbol]) => `<article class="feature-card"><span class="feature-symbol">${symbol}</span><h3>${title}</h3><p>${description}</p></article>`).join("");
+    el("homeFeatures").innerHTML = programmeCards.map((programme) => `<button class="program-card program-${programme.tone}" data-go="${programme.target}">
+      <span class="program-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${programme.icon}</svg></span>
+      <span class="program-copy"><strong>${programme.title}</strong><small>${programme.description}</small><span class="program-link">Explore programme <span aria-hidden="true">→</span></span></span>
+      <svg class="program-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>`).join("");
   }
 
   function populateStates() {
@@ -293,20 +340,26 @@
   }
 
   async function loadLiveData() {
-    const [newsResult, eventsResult, activitiesResult, groupsResult, statsResult] = await Promise.all([
-      supabase.from("news").select("*").eq("published", true).order("created_at", { ascending: false }),
-      supabase.from("events").select("*").eq("published", true).order("event_date", { ascending: true }),
-      supabase.from("activities").select("*").eq("published", true).order("activity_date", { ascending: false }),
-      supabase.from("groups").select("*").eq("published", true).order("state", { ascending: true }),
-      supabase.from("hub_stats").select("*").limit(1).maybeSingle()
+    const [newsResult, eventsResult, activitiesResult, groupsResult, statsResult, discussionsResult, opportunitiesResult, resourcesResult] = await Promise.all([
+      supabase.from("news").select("*").order("created_at", { ascending: false }),
+      supabase.from("events").select("*").order("event_date", { ascending: true }),
+      supabase.from("activities").select("*").order("activity_date", { ascending: false }),
+      supabase.from("groups").select("*").order("state", { ascending: true }),
+      supabase.from("hub_stats").select("*").limit(1).maybeSingle(),
+      supabase.from("discussion_sessions").select("*").order("event_date", { ascending: true }),
+      supabase.from("opportunities").select("*").order("created_at", { ascending: false }),
+      supabase.from("safety_resources").select("*").order("organisation", { ascending: true })
     ]);
-    for (const result of [newsResult, eventsResult, activitiesResult, groupsResult, statsResult]) {
+    for (const result of [newsResult, eventsResult, activitiesResult, groupsResult, statsResult, discussionsResult, opportunitiesResult, resourcesResult]) {
       if (result.error) throw result.error;
     }
     news = newsResult.data || [];
     events = eventsResult.data || [];
     activities = activitiesResult.data || [];
     groups = groupsResult.data || [];
+    discussionSessions = discussionsResult.data || [];
+    opportunities = opportunitiesResult.data || [];
+    safetyResources = resourcesResult.data || [];
     if (statsResult.data) stats = statsResult.data;
     renderAll();
   }
@@ -315,6 +368,9 @@
     renderNews();
     renderEvents();
     renderActivities();
+    renderDiscussions();
+    renderOpportunities();
+    renderSafetyResources();
     renderGroups();
     renderStats();
   }
@@ -339,8 +395,10 @@
       document.querySelectorAll("[data-modal='volunteerDialog']").forEach((button) => button.removeAttribute("aria-label"));
       await loadLiveData();
       const { data: { session } } = await supabase.auth.getSession();
-      setAdminSession(session);
-      supabase.auth.onAuthStateChange((_event, sessionState) => setAdminSession(sessionState));
+      await setAdminSession(session);
+      supabase.auth.onAuthStateChange((event, sessionState) => {
+        if (event === "SIGNED_IN" || event === "SIGNED_OUT") setAdminSession(sessionState);
+      });
     } catch (error) {
       console.error("Hub backend connection failed:", error);
       liveData = false;
@@ -354,18 +412,32 @@
   async function setAdminSession(session) {
     el("loginForm").hidden = !liveData;
     el("adminWorkspace").hidden = true;
+    adminRoles = { admin: false, safeguarding: false };
     if (!session) return;
     try {
-      const { data, error } = await supabase.from("hub_admins").select("user_id").eq("user_id", session.user.id).maybeSingle();
-      if (error) throw error;
-      if (!data) {
-        el("loginMessage").textContent = "This account does not have administrator access.";
+      const [adminResult, safeguardingResult] = await Promise.all([
+        supabase.from("hub_admins").select("user_id").eq("user_id", session.user.id).maybeSingle(),
+        supabase.from("safeguarding_personnel").select("user_id").eq("user_id", session.user.id).maybeSingle()
+      ]);
+      if (adminResult.error) throw adminResult.error;
+      if (safeguardingResult.error) throw safeguardingResult.error;
+      adminRoles = { admin: Boolean(adminResult.data), safeguarding: Boolean(safeguardingResult.data) };
+      if (!adminRoles.admin && !adminRoles.safeguarding) {
+        el("loginMessage").textContent = "This account is not assigned an authorised hub role.";
         await supabase.auth.signOut();
         return;
       }
       el("loginForm").hidden = true;
       el("adminWorkspace").hidden = false;
-      el("adminEmail").textContent = session.user.email || "Administrator";
+      document.querySelectorAll("[data-admin-roles]").forEach((tab) => {
+        const requiredRoles = tab.dataset.adminRoles.split(",");
+        tab.hidden = !requiredRoles.some((role) => adminRoles[role]);
+      });
+      if (!adminRoles.admin) adminTab = "safetyResources";
+      else if (!document.querySelector(`[data-admin-tab="${adminTab}"]:not([hidden])`)) adminTab = "events";
+      document.querySelectorAll(".admin-tab").forEach((tab) => tab.classList.toggle("active", tab.dataset.adminTab === adminTab));
+      el("adminEmail").textContent = `${session.user.email || "Authorised staff"} · ${adminRoles.admin && adminRoles.safeguarding ? "Administrator & safeguarding personnel" : adminRoles.admin ? "Administrator" : "Safeguarding personnel"}`;
+      await loadLiveData();
       renderAdminEditor();
     } catch (error) {
       console.error("Could not verify administrator role:", error);
@@ -392,13 +464,17 @@
     const input = (name, label, type = "text", required = false) => `<label>${label}<input name="${name}" type="${type}" value="${esc(item[name] ?? "")}" ${type === "number" ? 'min="0" step="1"' : ""} ${required ? "required" : ""}></label>`;
     const text = (name, label, required = false) => `<label>${label}<textarea name="${name}" ${required ? "required" : ""}>${esc(item[name] || "")}</textarea></label>`;
     const select = (name, label, options) => `<label>${label}<select name="${name}">${options.map(([value, title]) => `<option value="${esc(value)}" ${item[name] === value ? "selected" : ""}>${esc(title)}</option>`).join("")}</select></label>`;
-    if (tab === "events") return `
-      ${input("title", "Event name", "text", true)}${text("description", "Description", true)}
-      <div class="form-row">${select("category", "Category", ["Youth meet-up","State meeting","LGA gathering","Community outreach","Networking event","Leadership conversation","Skills workshop","Online meeting","Volunteer activity"].map((x) => [x,x]))}${select("status", "Status", [["upcoming","Upcoming"],["completed","Completed"],["cancelled","Cancelled"]])}</div>
+    const check = (name, label, checked) => `<label class="check-label"><input name="${name}" type="checkbox" ${checked ? "checked" : ""}> ${label}</label>`;
+    if (tab === "events" || tab === "discussions") return `
+      ${input("title", tab === "events" ? "Meet-up name" : "Discussion session", "text", true)}${text("description", "Description", true)}
+      <div class="form-row">${select("category", "Format", ["Youth gathering","University or higher-institution visit","State or LGA gathering","Cultural event","Inter-community exchange","Women-focused support session","Listening session","Debate","Current affairs","Online session","Physical session"].map((x) => [x,x]))}${tab === "events" ? select("status", "Status", [["upcoming","Upcoming"],["completed","Completed"],["cancelled","Cancelled"]]) : `<span class="field-note">New sessions are saved as upcoming.</span>`}</div>
       <div class="form-row">${input("event_date", "Date", "date", true)}${input("event_time", "Time (include timezone)", "text", true)}</div>
       <div class="form-row">${input("venue", "Venue or online details")}${input("online_url", "Online meeting link", "url")}</div>
       <div class="form-row">${select("state", "State / region", [["","Not specified"], ...states.map((x) => [x,x])])}${input("lga", "LGA")}</div>
-      ${input("organiser", "Organising group")}<label class="check-label"><input name="published" type="checkbox" ${item.published === false ? "" : "checked"}> Publish this event</label>`;
+      ${input("organiser", "Organising group")}
+      <h4>Event safety information</h4><p>Only publish details confirmed by the event organiser.</p>
+      ${input("safety_contact", "Designated event safety contact")}${text("safety_info", "Safety and participation information")}${text("venue_arrangements", "Venue arrangements")}
+      ${check("published", "Publish this listing", item.published !== false)}`;
     if (tab === "news") return `
       ${input("title", "Headline", "text", true)}${text("summary", "Summary", true)}
       <div class="form-row">${select("category", "Category", [["News","News"],["Announcement","Announcement"],["Policy","Policy"]])}${input("publisher", "Publisher / source", "text", true)}</div>
@@ -408,17 +484,39 @@
       <label>Story photograph<input name="image_file" type="file" accept="image/jpeg,image/png,image/webp"></label>
       <label class="check-label"><input name="is_press_release" type="checkbox" ${item.is_press_release ? "checked" : ""}> This is a press release / party announcement</label>
       <label class="check-label"><input name="published" type="checkbox" ${item.published === false ? "" : "checked"}> Publish this story</label>`;
+    if (tab === "opportunities") return `
+      ${input("title", "Opportunity title", "text", true)}${text("description", "Description", true)}
+      <div class="form-row">${select("category", "Opportunity type", ["Digital skills workshop","Vocational training","Apprenticeship","Career development","Entrepreneurship","Educational opportunity"].map((x) => [x,x]))}${input("provider", "Provider or organiser")}</div>
+      <div class="form-row">${input("location", "Location or online")}${input("deadline", "Application deadline", "date")}</div>
+      ${text("requirements", "Participation requirements")}${input("application_url", "Application or information link", "url")}
+      ${check("published", "Publish this opportunity", item.published !== false)}`;
     if (tab === "activities") return `
-      ${input("title", "Activity name", "text", true)}${text("description", "Description", true)}
-      <div class="form-row">${select("category", "Category", ["Volunteer programme","Skills development","Education","Community service","Networking","Humanitarian"].map((x) => [x,x]))}${input("activity_date", "Date", "date")}</div>
-      <div class="form-row">${input("location", "State, LGA or online")}${input("image_url", "Existing image URL", "url")}</div>
+      ${input("title", "Initiative name", "text", true)}${text("description", "Description", true)}
+      <div class="form-row">${select("category", "Initiative type", ["One Drop of Kindness","Volunteer programme","Skills development","Education","Community service","Humanitarian","Community health partnership"].map((x) => [x,x]))}${input("activity_date", "Date", "date", true)}</div>
+      <div class="form-row">${input("location", "Location", "text", true)}${input("organiser", "Organiser", "text", true)}</div>
+      ${text("participation_requirements", "Participation requirements", true)}${input("image_url", "Existing image URL", "url")}
       <label>Activity photograph<input name="image_file" type="file" accept="image/jpeg,image/png,image/webp"></label>
-      <label class="check-label"><input name="published" type="checkbox" ${item.published === false ? "" : "checked"}> Publish this activity</label>`;
+      <h4>Health activity safeguards</h4><p>Health-related activities are not shown unless the licensed provider and safeguards are recorded and verified by an administrator.</p>
+      ${check("health_related", "This initiative is health-related", item.health_related)}
+      ${input("health_provider_name", "Licensed healthcare provider")}
+      ${input("health_provider_license", "Provider licence / registration details")}
+      ${text("health_safeguards", "Safeguards and scope of service")}
+      ${check("health_provider_verified", "I verified the provider’s licence and safeguards", item.health_provider_verified)}
+      ${check("published", "Publish this initiative", item.published !== false)}`;
+    if (tab === "safetyResources") return `
+      <p>Only publish contacts after verifying the organisation, its contact details and the location it serves. Emergency contacts must be verified for the relevant location.</p>
+      ${input("organisation", "Organisation or service", "text", true)}${text("description", "What support is provided", true)}
+      <div class="form-row">${input("location_scope", "Location / service area", "text", true)}${input("verified_at", "Date verified", "date", true)}</div>
+      ${text("contact_details", "Verified contact information")}${input("resource_url", "Official website", "url")}
+      <small>Enter verified contact details or an official website before publishing.</small>
+      ${check("is_emergency", "This is an emergency contact", item.is_emergency)}
+      ${check("verified", "I verified these details for the stated location", item.verified)}
+      ${check("published", "Publish this verified resource", item.published)}`;
     if (tab === "groups") return `
       ${input("name", "Group name", "text", true)}<div class="form-row">${select("state", "State / FCT", states.map((x) => [x,x]))}${input("lga", "LGA")}</div>
       <div class="form-row">${select("group_type", "Group type", ["Youth group","Volunteer group","Community group","State group","LGA group"].map((x) => [x,x]))}${input("coordinator_name", "Coordinator (verified details only)")}</div>
       ${text("description", "About this group")}${input("public_email", "Public contact email (optional)", "email")}
-      <label class="check-label"><input name="published" type="checkbox" ${item.published === false ? "" : "checked"}> Publish this group</label>`;
+      ${check("published", "Publish this group", item.published !== false)}`;
     return `
       <h3>Community statistics</h3><p>Enter verified counts only. Unset figures remain unavailable on the public homepage.</p>
       <div class="form-row">${input("registered_members", "Registered community members", "number")}${input("active_volunteers", "Active volunteers", "number")}</div>
@@ -426,13 +524,29 @@
       <div class="form-row">${input("state_groups", "State groups", "number")}${input("lga_groups", "LGA groups", "number")}</div>`;
   }
 
-  const tableMap = { events: "events", news: "news", activities: "activities", groups: "groups" };
+  const tableMap = {
+    events: "events", discussions: "discussion_sessions", opportunities: "opportunities",
+    news: "news", activities: "activities", groups: "groups", safetyResources: "safety_resources"
+  };
   function dataForTab(tab) {
-    return tab === "events" ? events : tab === "news" ? news : tab === "activities" ? activities : tab === "groups" ? groups : [];
+    return tab === "events" ? events : tab === "discussions" ? discussionSessions :
+      tab === "opportunities" ? opportunities : tab === "news" ? news :
+      tab === "activities" ? activities : tab === "groups" ? groups :
+      tab === "safetyResources" ? safetyResources : [];
   }
 
   function renderAdminEditor() {
     if (!liveData || el("adminWorkspace").hidden) return;
+    if (adminTab === "safetyReports" && !adminRoles.safeguarding) return;
+    if (["events", "discussions", "opportunities", "news", "activities", "groups", "stats", "registrations", "topics"].includes(adminTab) && !adminRoles.admin) return;
+    if (adminTab === "safetyReports" && adminRoles.safeguarding) {
+      renderSafetyReports();
+      return;
+    }
+    if (adminTab === "topics" && adminRoles.admin) {
+      renderTopicSubmissions();
+      return;
+    }
     if (adminTab === "registrations") {
       renderRegistrations();
       return;
@@ -441,21 +555,35 @@
     const currentId = el("adminEditor").dataset.editId;
     const current = adminTab === "stats" ? stats : items.find((item) => String(item.id) === currentId) || {};
     const editing = adminTab !== "stats" && Boolean(current.id);
-    const list = adminTab === "stats" ? "" : `<div class="editor-list"><h3>Published &amp; draft items</h3>${items.map((item) => `<div class="editor-list-item"><span><strong>${esc(item.title || item.name)}</strong><small>${esc(item.published === false ? "Draft" : item.status || item.category || item.state || "Published")}${item.is_demo ? " · Demonstration" : ""}</small></span><span><button type="button" data-edit-item="${esc(item.id)}">Edit</button> <button type="button" data-delete-item="${esc(item.id)}">Remove</button></span></div>`).join("") || `<p class="empty-note">No listings yet. Use the form to add one.</p>`}</div>`;
+    const tabTitle = {
+      events: "meet-up", discussions: "discussion session", opportunities: "opportunity",
+      news: "story", activities: "initiative", groups: "group", safetyResources: "support resource"
+    }[adminTab] || "listing";
+    const list = adminTab === "stats" ? "" : `<div class="editor-list"><h3>Published &amp; draft items</h3>${items.map((item) => `<div class="editor-list-item"><span><strong>${esc(item.title || item.organisation || item.name)}</strong><small>${esc(item.published === false ? "Draft" : item.status || item.category || item.state || "Published")}${item.is_demo ? " · Demonstration" : ""}${item.is_emergency ? " · Emergency contact" : ""}</small></span><span><button type="button" data-edit-item="${esc(item.id)}">Edit</button> <button type="button" data-delete-item="${esc(item.id)}">Remove</button></span></div>`).join("") || `<p class="empty-note">No listings yet. Use the form to add one.</p>`}</div>`;
     el("adminEditor").innerHTML = `<div class="editor-layout">
-      <form class="editor-form" id="contentEditor" data-tab="${esc(adminTab)}"><h3>${adminTab === "stats" ? "Update statistics" : editing ? "Edit listing" : `Add ${adminTab === "news" ? "a story" : adminTab === "events" ? "an event" : adminTab === "activities" ? "an activity" : "a group"}`}</h3>${adminFormFields(adminTab, current)}<div class="button-row"><button class="button button-green" type="submit">${editing ? "Save changes" : adminTab === "stats" ? "Update statistics" : "Add listing"}</button>${editing ? `<button class="button button-outline" type="button" id="cancelEdit">Cancel</button>` : ""}</div><p class="form-message" id="editorMessage" role="status"></p></form>${list}</div>`;
+      <form class="editor-form" id="contentEditor" data-tab="${esc(adminTab)}"><h3>${adminTab === "stats" ? "Update statistics" : editing ? `Edit ${tabTitle}` : `Add ${tabTitle}`}</h3>${adminFormFields(adminTab, current)}<div class="button-row"><button class="button button-green" type="submit">${editing ? "Save changes" : adminTab === "stats" ? "Update statistics" : "Add listing"}</button>${editing ? `<button class="button button-outline" type="button" id="cancelEdit">Cancel</button>` : ""}</div><p class="form-message" id="editorMessage" role="status"></p></form>${list}</div>`;
     el("adminEditor").dataset.editId = editing ? current.id : "";
   }
 
   function cleanValues(tab, form) {
     const values = formValues(form);
-    if (tab === "events") {
+    if (tab === "events" || tab === "discussions") {
       return {
         title: values.title.trim(), description: values.description.trim(), category: values.category,
-        status: values.status, event_date: values.event_date, event_time: values.event_time.trim(),
+        status: tab === "discussions" ? "upcoming" : values.status, event_date: values.event_date, event_time: values.event_time.trim(),
         venue: values.venue.trim(), online_url: validUrl(values.online_url) || null, state: values.state || null,
         lga: values.lga.trim() || null, organiser: values.organiser.trim() || null,
+        safety_contact: values.safety_contact.trim() || null, safety_info: values.safety_info.trim() || null,
+        venue_arrangements: values.venue_arrangements.trim() || null,
         published: Boolean(form.elements.published.checked), is_demo: false
+      };
+    }
+    if (tab === "opportunities") {
+      return {
+        title: values.title.trim(), description: values.description.trim(), category: values.category,
+        provider: values.provider.trim() || null, location: values.location.trim() || null,
+        deadline: values.deadline || null, requirements: values.requirements.trim() || null,
+        application_url: validUrl(values.application_url) || null, published: Boolean(form.elements.published.checked)
       };
     }
     if (tab === "news") {
@@ -471,7 +599,24 @@
       return {
         title: values.title.trim(), description: values.description.trim(), category: values.category,
         activity_date: values.activity_date || null, location: values.location.trim() || null,
-        image_url: validUrl(values.image_url) || null, published: Boolean(form.elements.published.checked), is_demo: false
+        organiser: values.organiser.trim() || null, participation_requirements: values.participation_requirements.trim() || null,
+        image_url: validUrl(values.image_url) || null,
+        health_related: Boolean(form.elements.health_related.checked),
+        health_provider_name: values.health_provider_name.trim() || null,
+        health_provider_license: values.health_provider_license.trim() || null,
+        health_safeguards: values.health_safeguards.trim() || null,
+        health_provider_verified: Boolean(form.elements.health_provider_verified.checked),
+        published: Boolean(form.elements.published.checked), is_demo: false
+      };
+    }
+    if (tab === "safetyResources") {
+      return {
+        organisation: values.organisation.trim(), description: values.description.trim(),
+        location_scope: values.location_scope.trim(), verified_at: values.verified_at,
+        contact_details: values.contact_details.trim() || null,
+        resource_url: validUrl(values.resource_url) || null,
+        is_emergency: Boolean(form.elements.is_emergency.checked),
+        verified: Boolean(form.elements.verified.checked), published: Boolean(form.elements.published.checked)
       };
     }
     return {
@@ -572,6 +717,67 @@
     }
   }
 
+  async function renderTopicSubmissions() {
+    const container = el("adminEditor");
+    container.innerHTML = `<p>Loading topic suggestions…</p>`;
+    try {
+      const { data, error } = await supabase.from("discussion_topics").select("id,title,details,status,created_at").order("created_at", { ascending: false }).limit(200);
+      if (error) throw error;
+      const rows = data || [];
+      container.innerHTML = `<h3>Topic suggestions</h3><p>Suggestions contain no submitter identity and are visible only to administrators.</p><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Topic</th><th>Suggestion</th><th>Received</th><th>Status</th></tr></thead><tbody>${rows.length ? rows.map((row) => `<tr><td>${esc(row.title)}</td><td>${esc(row.details)}</td><td>${esc(formatDate(row.created_at?.slice(0,10)))}</td><td><select data-topic-status="${esc(row.id)}"><option value="pending" ${row.status === "pending" ? "selected" : ""}>Pending</option><option value="reviewed" ${row.status === "reviewed" ? "selected" : ""}>Reviewed</option><option value="declined" ${row.status === "declined" ? "selected" : ""}>Declined</option></select></td></tr>`).join("") : `<tr><td colspan="4">No suggestions submitted.</td></tr>`}</tbody></table></div>`;
+    } catch (error) {
+      console.error("Could not load topic suggestions:", error);
+      container.innerHTML = `<p class="form-message">Couldn’t load topic suggestions. Check administrator access and try again.</p>`;
+    }
+  }
+
+  async function renderSafetyReports() {
+    if (!adminRoles.safeguarding) return;
+    const container = el("adminEditor");
+    container.innerHTML = `<p>Loading confidential safeguarding reports…</p>`;
+    try {
+      const { data, error } = await supabase.from("safety_reports")
+        .select("id,category,details,contact_email,status,created_at")
+        .order("created_at", { ascending: false }).limit(100);
+      if (error) throw error;
+      const rows = data || [];
+      container.innerHTML = `<div class="restricted-notice"><strong>Restricted safeguarding records</strong><p>Only specifically assigned safeguarding personnel can access these reports. Do not copy identifying details into public channels.</p></div><div class="admin-table-wrap"><table class="admin-table safety-report-table"><thead><tr><th>Received</th><th>Concern</th><th>Report details</th><th>Optional reply contact</th><th>Review status</th></tr></thead><tbody>${rows.length ? rows.map((row) => `<tr><td>${esc(formatDate(row.created_at?.slice(0,10)))}</td><td>${esc(row.category)}</td><td>${esc(row.details)}</td><td>${esc(row.contact_email || "Not provided")}</td><td><select data-safety-status="${esc(row.id)}"><option value="new" ${row.status === "new" ? "selected" : ""}>New</option><option value="reviewing" ${row.status === "reviewing" ? "selected" : ""}>Reviewing</option><option value="closed" ${row.status === "closed" ? "selected" : ""}>Closed</option></select></td></tr>`).join("") : `<tr><td colspan="5">No confidential reports.</td></tr>`}</tbody></table></div>`;
+    } catch (error) {
+      console.error("Could not load confidential safety reports:", error);
+      container.innerHTML = `<div class="restricted-notice"><strong>Couldn’t load confidential reports.</strong><p>Access is restricted to authorised safeguarding personnel. Verify your role assignment and database policies.</p></div>`;
+    }
+  }
+
+  async function updateTopicStatus(select) {
+    try {
+      const { error } = await supabase.from("discussion_topics").update({ status: select.value }).eq("id", select.dataset.topicStatus);
+      if (error) throw error;
+      showToast("Topic suggestion status updated.");
+    } catch (error) {
+      console.error("Could not update topic status:", error);
+      showToast("Couldn’t update the topic suggestion.");
+      renderTopicSubmissions();
+    }
+  }
+
+  async function updateSafetyReportStatus(select) {
+    if (!adminRoles.safeguarding) return;
+    try {
+      const { data: { user }, error: authError } = await supabase.auth.getUser();
+      if (authError) throw authError;
+      if (!user) throw new Error("Your safeguarding session has expired. Sign in again.");
+      const { error } = await supabase.from("safety_reports").update({
+        status: select.value, reviewed_at: new Date().toISOString(), reviewed_by: user.id
+      }).eq("id", select.dataset.safetyStatus);
+      if (error) throw error;
+      showToast("Confidential report status updated.");
+    } catch (error) {
+      console.error("Could not update confidential report status:", error);
+      showToast("Couldn’t update the report. Check safeguarding access.");
+      renderSafetyReports();
+    }
+  }
+
   function renderAdmin() {
     if (!liveData) return;
     renderAdminEditor();
@@ -582,6 +788,12 @@
     if (!dialog) return;
     if (id === "volunteerDialog" && !liveData) {
       showToast("Community registration is not active yet. Check back when hub setup is complete.");
+      return;
+    }
+    if (["topicDialog", "safetyReportDialog"].includes(id) && !liveData) {
+      showToast(id === "safetyReportDialog"
+        ? "Confidential reporting is not active until the hub owner configures the safeguarding backend."
+        : "Topic suggestions are not active until the hub owner configures the backend.");
       return;
     }
     dialog.showModal();
@@ -632,6 +844,8 @@
       if (attendance) updateAttendance(attendance);
       const tab = event.target.closest("[data-admin-tab]");
       if (tab) {
+        const requiredRoles = tab.dataset.adminRoles.split(",");
+        if (!requiredRoles.some((role) => adminRoles[role])) return;
         adminTab = tab.dataset.adminTab;
         document.querySelectorAll(".admin-tab").forEach((button) => button.classList.toggle("active", button === tab));
         el("adminEditor").dataset.editId = "";
@@ -702,6 +916,46 @@
         interest: values.interest, consent_at: new Date().toISOString()
       }, "volunteerMessage");
     });
+    el("topicForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const message = el("topicMessage");
+      message.textContent = "";
+      try {
+        if (!liveData || !supabase) throw new Error("Topic suggestions are not active until the hub administrator configures the secure backend.");
+        const values = formValues(form);
+        const { error } = await supabase.from("discussion_topics").insert({
+          title: values.title.trim(), details: values.details.trim(), status: "pending"
+        });
+        if (error) throw error;
+        form.reset();
+        message.textContent = "Your suggestion was received for review.";
+      } catch (error) {
+        console.error("Could not submit discussion topic:", error);
+        message.textContent = error.message || "Couldn’t submit the suggestion. Please try again later.";
+      }
+    });
+    el("safetyReportForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const message = el("safetyReportMessage");
+      message.textContent = "";
+      try {
+        if (!liveData || !supabase) throw new Error("Confidential reporting is not active. The hub owner must configure Supabase and assign authorised safeguarding personnel first.");
+        const values = formValues(form);
+        const { error } = await supabase.from("safety_reports").insert({
+          category: values.category, details: values.details.trim(),
+          contact_email: values.contact_email.trim().toLowerCase() || null,
+          consent_at: new Date().toISOString()
+        });
+        if (error) throw error;
+        form.reset();
+        message.textContent = "Your confidential report was received by the restricted safeguarding channel.";
+      } catch (error) {
+        console.error("Could not submit confidential safety report:", error);
+        message.textContent = error.message || "Couldn’t submit the report. Please try again later.";
+      }
+    });
     el("loginForm").addEventListener("submit", signIn);
     el("signOutButton").addEventListener("click", async () => {
       const { error } = await supabase.auth.signOut();
@@ -712,6 +966,8 @@
     });
     el("adminEditor").addEventListener("change", (event) => {
       if (event.target.matches('input[type="number"]')) event.target.min = "0";
+      if (event.target.matches("[data-topic-status]") && adminRoles.admin) updateTopicStatus(event.target);
+      if (event.target.matches("[data-safety-status]") && adminRoles.safeguarding) updateSafetyReportStatus(event.target);
     });
     window.addEventListener("hashchange", () => showView(location.hash.slice(1) || "home"));
   }

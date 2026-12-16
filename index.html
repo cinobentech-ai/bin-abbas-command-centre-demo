@@ -23,10 +23,13 @@
     <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false">☰</button>
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
       <button class="nav-link active" data-view="home">Home</button>
-      <button class="nav-link" data-view="community">Community</button>
+      <button class="nav-link" data-view="conversation">Conversation</button>
       <button class="nav-link" data-view="meetups">Meet-ups</button>
+      <button class="nav-link" data-view="opportunities">Skills</button>
+      <button class="nav-link" data-view="women-support">Safety &amp; Support</button>
       <button class="nav-link" data-view="activities">Activities</button>
       <button class="nav-link" data-view="news">News</button>
+      <button class="nav-link" data-view="community">Community</button>
       <button class="nav-link" data-view="manifesto">Manifesto</button>
       <button class="nav-link" data-view="groups">Groups</button>
       <button class="nav-link nav-admin" data-view="admin">Admin <span aria-hidden="true">↗</span></button>
@@ -65,37 +68,31 @@
         </div>
       </div>
 
-      <div class="quick-links" aria-label="Explore the hub">
-        <button class="quick-link quick-community" data-go="community">
-          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-          <span class="quick-copy"><strong>Community</strong><small>Meet, learn &amp; grow</small></span>
-          <svg class="quick-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
-        </button>
-        <button class="quick-link quick-events" data-go="meetups">
-          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span>
-          <span class="quick-copy"><strong>Meet-ups</strong><small>Find your next gathering</small></span>
-          <svg class="quick-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
-        </button>
-        <button class="quick-link quick-activities" data-go="activities">
-          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/><path d="M19 14v4M17 16h4M5 3v4M3 5h4"/></svg></span>
-          <span class="quick-copy"><strong>Activities</strong><small>Join in and make an impact</small></span>
-          <svg class="quick-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
-        </button>
-        <button class="quick-link quick-news" data-go="news">
-          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V7H6a2 2 0 0 0-2 2v13a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14v4"/><path d="M10 12h8M10 16h8M10 8h8"/></svg></span>
-          <span class="quick-copy"><strong>News</strong><small>Stories and announcements</small></span>
-          <svg class="quick-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
-        </button>
-      </div>
+      <div class="programmes-intro"><span class="eyebrow eyebrow-dark">Five ways to take part</span><h2>Find the programme that feels right for you.</h2><p>Explore opportunities to connect, learn and support your community.</p></div>
+      <div class="feature-grid programme-grid" id="homeFeatures" aria-label="Youth O’Clock priority programmes"></div>
 
-      <div class="section-head">
-        <div><span class="eyebrow eyebrow-dark">Make room for what matters</span><h2>There’s a place for you here.</h2><p>Bring your curiosity, your skills and your ideas. Find a way to take part that feels right for you.</p></div>
-        <button class="text-button" data-go="community">Discover community <span>→</span></button>
+      <div class="home-feed-section">
+        <div class="section-head section-head-tight"><div><span class="eyebrow eyebrow-dark">Make time to connect</span><h2>Upcoming meet-ups</h2></div><button class="text-button" data-go="meetups">All meet-ups <span>→</span></button></div>
+        <div class="event-grid home-event-grid" id="homeEvents"></div>
+        <div class="empty-note" id="homeEventsEmpty">No meet-ups have been published yet.</div>
       </div>
-      <div class="feature-grid" id="homeFeatures"></div>
-
-      <div class="split-band">
-        <div><span class="eyebrow eyebrow-light">Small steps. Shared progress.</span><h2>Good things happen when we show up for one another.</h2><p>Join a skills session, lend a hand or simply meet people doing thoughtful work in their communities.</p><button class="button button-light" data-go="activities">Explore activities <span>→</span></button></div>
+      <div class="home-feed-section">
+        <div class="section-head section-head-tight"><div><span class="eyebrow eyebrow-dark">Stories, updates &amp; announcements</span><h2>Latest news</h2></div><button class="text-button" data-go="news">All news <span>→</span></button></div>
+        <div class="news-grid" id="homeNews"></div>
+        <div class="empty-note" id="homeNewsEmpty">No news has been published yet.</div>
+      </div>
+      <div class="home-feed-section">
+        <div class="section-head section-head-tight"><div><span class="eyebrow eyebrow-dark">Small steps. Shared progress.</span><h2>Recent community activities</h2></div><button class="text-button" data-go="activities">All activities <span>→</span></button></div>
+        <div class="activity-grid home-activity-grid" id="homeActivities"></div>
+        <div class="empty-note" id="homeActivitiesEmpty">No community activities have been published yet.</div>
+      </div>
+      <div class="home-feed-section">
+        <div class="section-head section-head-tight"><div><span class="eyebrow eyebrow-dark">Important information</span><h2>Announcements</h2></div><button class="text-button" data-go="news">All announcements <span>→</span></button></div>
+        <div class="news-grid" id="homeAnnouncements"></div>
+        <div class="empty-note" id="homeAnnouncementsEmpty">No announcements have been published yet.</div>
+      </div>
+      <div class="split-band home-stats">
+        <div><span class="eyebrow eyebrow-light">Built by showing up</span><h2>Community, at a glance.</h2><p>Only figures verified and entered by administrators are shown.</p></div>
         <div class="band-stats">
           <div><strong id="statMembers">—</strong><span>Community members</span></div>
           <div><strong id="statVolunteers">—</strong><span>Active volunteers</span></div>
@@ -105,13 +102,21 @@
           <div><strong id="statLgaGroups">—</strong><span>LGA groups</span></div>
         </div>
       </div>
-
-      <div class="section-head section-head-tight">
-        <div><span class="eyebrow eyebrow-dark">Stay in the loop</span><h2>What’s happening</h2></div>
-        <button class="text-button" data-go="news">All news <span>→</span></button>
-      </div>
-      <div class="news-grid" id="homeNews"></div>
       <div class="join-strip"><div><span class="eyebrow eyebrow-light">Your community is waiting</span><h2>Ready to get involved?</h2><p>Tell us what you care about and we’ll help you find a way to take part.</p></div><button class="button button-gold" data-go="community">Join the community <span>→</span></button></div>
+    </section>
+
+    <section class="view" id="view-conversation" data-title="The Conversation">
+      <div class="page-hero page-hero-green"><span class="eyebrow eyebrow-light">Listen, learn &amp; share</span><h1>The Conversation.</h1><p>Youth discussions, listening sessions, debates and current-affairs conversations—in person and online.</p></div>
+      <div class="topic-strip"><div><strong>What should we talk about?</strong><p>Suggest a topic such as education, jobs, AI, transport, healthcare or safety. Please don’t include personal or sensitive details.</p></div><button class="button button-green" data-modal="topicDialog">Suggest a topic</button></div>
+      <div class="section-head"><div><span class="eyebrow eyebrow-dark">Discussion sessions</span><h2>Join an upcoming conversation.</h2></div></div>
+      <div class="event-grid" id="discussionGrid"></div>
+      <div class="empty-state" id="discussionsEmpty"><h3>No discussion sessions published yet</h3><p>Check back for verified details about upcoming conversations.</p></div>
+    </section>
+
+    <section class="view" id="view-opportunities" data-title="Skills & Opportunities">
+      <div class="page-hero page-hero-gold"><span class="eyebrow eyebrow-dark">Build skills. Find your next step.</span><h1>Skills &amp; Opportunities.</h1><p>Explore digital skills, vocational training, apprenticeships, careers, entrepreneurship and educational opportunities published by administrators.</p></div>
+      <div class="activity-grid opportunity-grid" id="opportunityGrid"></div>
+      <div class="empty-state" id="opportunitiesEmpty"><h3>No opportunities published yet</h3><p>We’ll list opportunities here when verified details are available.</p></div>
     </section>
 
     <section class="view" id="view-community" data-title="Community">
@@ -135,6 +140,19 @@
       <div class="filter-row"><label for="activityFilter">Show me</label><select id="activityFilter"><option value="all">All activities</option><option>Volunteer programme</option><option>Skills development</option><option>Education</option><option>Community service</option><option>Networking</option><option>Humanitarian</option></select></div>
       <div class="activity-grid" id="activityGrid"></div>
       <div class="empty-state" id="activitiesEmpty" hidden><span>✦</span><h3>New activities are on the way</h3><p>There are no published community activities yet.</p></div>
+      <div class="health-safeguard"><strong>Health-related activities</strong><p>Any health activity must be confirmed with appropriately licensed healthcare providers and suitable safeguards. No medical service is advertised here unless its details have been verified.</p></div>
+    </section>
+
+    <section class="view" id="view-women-support" data-title="Women’s Safety & Support">
+      <div class="page-hero page-hero-rose"><span class="eyebrow eyebrow-light">Safety, dignity &amp; support</span><h1>Women’s Safety<br>&amp; Support.</h1><p>Find safety information and verified support resources without publicly sharing your personal details.</p></div>
+      <div class="safety-notice"><strong>This hub is not an emergency service.</strong><p>If you are in immediate danger, contact emergency services in your area. We publish emergency contacts only after they have been verified for the relevant location. No emergency number or support organisation has been verified for this demo.</p></div>
+      <div class="safety-columns">
+        <section class="safety-panel"><span class="eyebrow eyebrow-dark">Plan for safer participation</span><h2>Before and during an event</h2><ul><li>Review the venue, transport and event arrangements before you travel.</li><li>Look for a designated event safety contact in the event details.</li><li>You may attend women-focused discussions and support sessions when published.</li><li>You do not need to share personal details publicly to read this information.</li></ul></section>
+        <section class="safety-panel"><span class="eyebrow eyebrow-dark">How a report is handled</span><h2>Confidential reporting</h2><p>Reports are visible only to specifically authorised safeguarding personnel—not ordinary hub administrators. Do not include names, addresses, exact locations or details that could identify anyone. You can leave contact information blank.</p><p>Safeguarding personnel review reports privately and may follow up only if you choose to provide a safe contact method. This form cannot provide emergency response.</p><button class="button button-rose" data-modal="safetyReportDialog">Send a confidential report</button></section>
+      </div>
+      <div class="section-head"><div><span class="eyebrow eyebrow-dark">Verified support information</span><h2>Support resources</h2><p>Only resources reviewed and confirmed for their stated location will appear here.</p></div></div>
+      <div class="support-grid" id="supportResources"></div>
+      <div class="empty-state" id="supportResourcesEmpty"><h3>No support contacts verified yet</h3><p>We won’t display unverified organisations or emergency contact details.</p></div>
     </section>
 
     <section class="view" id="view-news" data-title="News & announcements">
@@ -175,7 +193,19 @@
       </form>
       <div class="admin-workspace" id="adminWorkspace" hidden>
         <div class="admin-bar"><div><strong id="adminEmail"></strong><small>Signed in as administrator</small></div><button class="button button-outline" id="signOutButton">Sign out</button></div>
-        <div class="admin-tabs" role="tablist"><button class="admin-tab active" data-admin-tab="events">Events</button><button class="admin-tab" data-admin-tab="news">News</button><button class="admin-tab" data-admin-tab="activities">Activities</button><button class="admin-tab" data-admin-tab="groups">Groups</button><button class="admin-tab" data-admin-tab="stats">Statistics</button><button class="admin-tab" data-admin-tab="registrations">Registrations</button></div>
+        <div class="admin-tabs" role="tablist">
+          <button class="admin-tab active" data-admin-tab="events" data-admin-roles="admin">Meet-ups</button>
+          <button class="admin-tab" data-admin-tab="discussions" data-admin-roles="admin">Discussions</button>
+          <button class="admin-tab" data-admin-tab="opportunities" data-admin-roles="admin">Opportunities</button>
+          <button class="admin-tab" data-admin-tab="activities" data-admin-roles="admin">Community action</button>
+          <button class="admin-tab" data-admin-tab="news" data-admin-roles="admin">News</button>
+          <button class="admin-tab" data-admin-tab="groups" data-admin-roles="admin">Groups</button>
+          <button class="admin-tab" data-admin-tab="stats" data-admin-roles="admin">Statistics</button>
+          <button class="admin-tab" data-admin-tab="registrations" data-admin-roles="admin">Registrations</button>
+          <button class="admin-tab" data-admin-tab="topics" data-admin-roles="admin">Topic suggestions</button>
+          <button class="admin-tab" data-admin-tab="safetyResources" data-admin-roles="admin,safeguarding">Verified resources</button>
+          <button class="admin-tab" data-admin-tab="safetyReports" data-admin-roles="safeguarding">Confidential reports</button>
+        </div>
         <div id="adminEditor"></div>
       </div>
     </section>
@@ -190,6 +220,8 @@
 
   <dialog class="form-dialog" id="rsvpDialog"><form id="rsvpForm"><button class="dialog-close" type="button" data-close aria-label="Close">×</button><span class="eyebrow eyebrow-dark">Save your place</span><h2 id="rsvpTitle">Register for a meet-up</h2><p id="rsvpEventName" class="dialog-intro"></p><input type="hidden" name="eventId"><label>Your name<input name="name" autocomplete="name" maxlength="100" required></label><label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label class="consent-row"><input name="consent" type="checkbox" required><span>I agree to be contacted about this registration and have read the <button type="button" class="inline-link" data-modal="privacyDialog">privacy notice</button>.</span></label><button class="button button-green" type="submit">Confirm registration <span>→</span></button><p class="form-message" id="rsvpMessage" role="status"></p></form></dialog>
   <dialog class="form-dialog" id="volunteerDialog"><form id="volunteerForm"><button class="dialog-close" type="button" data-close aria-label="Close">×</button><span class="eyebrow eyebrow-dark">Find your way to help</span><h2>Share your interests</h2><p class="dialog-intro">Tell us how to reach you and what you’d like to explore.</p><label>Your name<input name="name" autocomplete="name" maxlength="100" required></label><label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label>State or FCT<select name="state" required><option value="">Choose your state</option></select></label><label>What interests you?<select name="interest" required><option value="">Choose an area</option><option>Youth networking</option><option>Skills development</option><option>Education &amp; workshops</option><option>Leadership discussions</option><option>Women &amp; youth participation</option><option>Humanitarian service</option><option>Community initiatives</option></select></label><label class="consent-row"><input name="consent" type="checkbox" required><span>I agree to be contacted about this interest and have read the <button type="button" class="inline-link" data-modal="privacyDialog">privacy notice</button>.</span></label><button class="button button-green" type="submit">Send my interest <span>→</span></button><p class="form-message" id="volunteerMessage" role="status"></p></form></dialog>
+  <dialog class="form-dialog" id="topicDialog"><form id="topicForm"><button class="dialog-close" type="button" data-close aria-label="Close">×</button><span class="eyebrow eyebrow-dark">Suggest a discussion</span><h2>What should we talk about?</h2><p class="dialog-intro">Suggestions are reviewed before they are considered for a session. Don’t include personal information or sensitive details.</p><label>Topic title<input name="title" maxlength="120" required></label><label>What would you like discussed?<textarea name="details" maxlength="1200" required></textarea></label><button class="button button-green" type="submit">Send topic suggestion</button><p class="form-message" id="topicMessage" role="status"></p></form></dialog>
+  <dialog class="form-dialog" id="safetyReportDialog"><form id="safetyReportForm"><button class="dialog-close" type="button" data-close aria-label="Close">×</button><span class="eyebrow eyebrow-dark">Private safeguarding channel</span><h2>Send a confidential report</h2><p class="dialog-intro">This is not emergency support. Avoid names, addresses, exact locations and identifying details. Contact information is optional. Only authorised safeguarding personnel can read reports.</p><label>Type of concern<select name="category" required><option value="">Choose one</option><option>Harassment or unwanted behaviour</option><option>Event or participation safety</option><option>Other safeguarding concern</option></select></label><label>What would you like the safeguarding team to know?<textarea name="details" minlength="20" maxlength="3000" required></textarea></label><label>Optional safe email for a reply<input name="contact_email" type="email" maxlength="254" autocomplete="email"></label><label class="consent-row"><input name="consent" type="checkbox" required><span>I understand this is not an emergency service and agree to submit this information confidentially.</span></label><button class="button button-rose" type="submit">Send confidential report</button><p class="form-message" id="safetyReportMessage" role="status"></p></form></dialog>
   <dialog class="form-dialog privacy-dialog" id="privacyDialog"><button class="dialog-close" type="button" data-close aria-label="Close">×</button><span class="eyebrow eyebrow-dark">Your privacy matters</span><h2>Privacy notice</h2><p>When you register for an event or share an interest, this demonstration asks for your name and email address, and for your state only when needed to connect you with a local group. The information is used only to respond to your request. It is not used for political preference tracking, profiling or targeted persuasion.</p><p>Before a live service launches, the platform owner must configure its database, access controls, retention period and contact for privacy requests. In demo mode, form data stays in this browser and is not sent to a server. Do not enter real personal information in demo mode.</p><button class="button button-green" data-close type="button">Got it</button></dialog>
 </body>
 </html>
