@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script src="config.js"></script>
   <script src="app.js" defer></script>
 </head>
@@ -24,6 +24,8 @@
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
       <button class="nav-link active" data-view="home">Home</button>
       <button class="nav-link" data-view="conversation">Conversation</button>
+      <button class="nav-link nav-campaign" data-view="youth-oclock">Youth O’Clock</button>
+      <button class="nav-link nav-campaign" data-view="rep-your-hood">Rep Your Hood</button>
       <button class="nav-link" data-view="meetups">Meet-ups</button>
       <button class="nav-link" data-view="opportunities">Skills</button>
       <button class="nav-link" data-view="women-support">Safety &amp; Support</button>
@@ -69,6 +71,19 @@
       </div>
 
       <div class="programmes-intro"><span class="eyebrow eyebrow-dark">Five ways to take part</span><h2>Find the programme that feels right for you.</h2><p>Explore opportunities to connect, learn and support your community.</p></div>
+      <section class="campaign-showcase" aria-labelledby="campaign-showcase-title">
+        <div class="section-head section-head-tight"><div><span class="eyebrow eyebrow-dark">Featured programmes</span><h2 id="campaign-showcase-title">Two new ways to make your voice count.</h2><p>Explore these illustrative programme concepts. Event and campaign details remain subject to confirmation.</p></div></div>
+        <div class="campaign-card-grid">
+          <button class="campaign-card campaign-card-youth" data-go="youth-oclock">
+            <span class="campaign-card-art campaign-art-youth" aria-hidden="true"><span>Y</span><i></i></span>
+            <span class="campaign-card-copy"><span class="campaign-kicker">Listen · Share · Shape</span><strong>Youth O’Clock<br>It’s Our Time</strong><small>A national fireside conversation for 100–150 young people in Abuja, with a proposed programme, open dialogue and cultural exchange.</small><span class="campaign-card-link">Explore the programme <b aria-hidden="true">→</b></span></span>
+          </button>
+          <button class="campaign-card campaign-card-rep" data-go="rep-your-hood">
+            <span class="campaign-card-art campaign-art-rep" aria-hidden="true"><span>↗</span><i></i></span>
+            <span class="campaign-card-copy"><span class="campaign-kicker">Discovering Talent. Creating Opportunity.</span><strong>Rep Your Hood</strong><small>A proposed nationwide challenge connecting talent with opportunities supplied by verified partners.</small><span class="campaign-card-link">Explore the challenge <b aria-hidden="true">→</b></span></span>
+          </button>
+        </div>
+      </section>
       <div class="feature-grid programme-grid" id="homeFeatures" aria-label="Youth O’Clock priority programmes"></div>
 
       <div class="home-feed-section">
@@ -103,6 +118,102 @@
         </div>
       </div>
       <div class="join-strip"><div><span class="eyebrow eyebrow-light">Your community is waiting</span><h2>Ready to get involved?</h2><p>Tell us what you care about and we’ll help you find a way to take part.</p></div><button class="button button-gold" data-go="community">Join the community <span>→</span></button></div>
+    </section>
+
+    <section class="view campaign-view" id="view-youth-oclock" data-title="Youth O’Clock — It’s Our Time">
+      <div class="campaign-hero campaign-hero-youth">
+        <div class="campaign-hero-copy"><span class="eyebrow eyebrow-light">A national youth fireside conversation · concept proposal</span><h1>Youth O’Clock.<br><em>It’s Our Time.</em></h1><p>A proposed National Youth Fireside Conversation creating space for young Nigerians to speak, listen and exchange ideas on the issues shaping their future.</p><div class="hero-actions"><a class="button button-gold" href="#youth-programme">Explore the programme <span aria-hidden="true">↓</span></a><a class="button button-glass" href="#youth-registration">Registration information</a></div></div>
+        <div class="campaign-hero-art youth-hero-art" aria-hidden="true"><span class="hero-orbit orbit-a"></span><span class="hero-orbit orbit-b"></span><span class="hero-orbit orbit-c"></span><span class="hero-art-word">OUR<br>TIME</span><span class="hero-art-caption">YOUTH · VOICE · FUTURE</span></div>
+      </div>
+      <p class="campaign-demo-note"><strong>Illustrative concept demonstration.</strong> The date is To Be Confirmed; no venue, speakers, guests or partners have been confirmed. This is not an official campaign platform.</p>
+      <div class="campaign-facts" aria-label="Proposed event details">
+        <div><span class="fact-icon" aria-hidden="true">⌖</span><small>Proposed location</small><strong>Abuja, Nigeria</strong><span>Specific venue to be confirmed</span></div>
+        <div><span class="fact-icon" aria-hidden="true">◷</span><small>Event date</small><strong>To Be Confirmed</strong><span>No date has been announced</span></div>
+        <div><span class="fact-icon" aria-hidden="true">◎</span><small>Target attendance</small><strong>100–150 participants</strong><span>Proposed planning range</span></div>
+      </div>
+      <section class="campaign-section" id="youth-programme">
+        <div class="section-head"><div><span class="eyebrow eyebrow-dark">The programme</span><h2>A conversation built around youth voices.</h2><p>The proposed gathering brings young people together for an open, respectful exchange about jobs, education, democracy and shared aspirations.</p></div></div>
+        <div class="programme-feature-grid">
+          <article class="programme-feature"><span aria-hidden="true">◉</span><h3>Candidate fireside conversation</h3><p>A moderated conversation with the candidate is proposed, subject to availability and confirmation. No speaker is confirmed.</p></article>
+          <article class="programme-feature"><span aria-hidden="true">▤</span><h3>Jobs, education &amp; democracy</h3><p>A panel discussion would bring different perspectives to opportunities, learning, civic life and young people’s priorities.</p></article>
+          <article class="programme-feature"><span aria-hidden="true">↗</span><h3>Audience Q&amp;A</h3><p>Time for participants to ask questions, offer views and engage directly in a moderated, inclusive discussion.</p></article>
+          <article class="programme-feature"><span aria-hidden="true">▶</span><h3>Youth video submissions</h3><p>A proposed way for young people to share short reflections. Submission instructions and consent safeguards would be published before collection begins.</p></article>
+          <article class="programme-feature"><span aria-hidden="true">✦</span><h3>Networking &amp; culture</h3><p>Space to meet other participants alongside proposed cultural performances celebrating Nigeria’s diverse communities.</p></article>
+          <article class="programme-feature"><span aria-hidden="true">＋</span><h3>Special guests &amp; development partners</h3><p>Guest and partner participation is being explored as a concept; no individuals or organisations have been confirmed.</p></article>
+        </div>
+      </section>
+      <section class="campaign-section programme-timeline-section">
+        <div class="section-head"><div><span class="eyebrow eyebrow-dark">Proposed event programme</span><h2>A draft day, from welcome to next steps.</h2><p>Indicative running order for planning only; timings and activities may change and are not confirmed.</p></div><span class="illustrative-tag">Illustrative schedule</span></div>
+        <ol class="programme-timeline">
+          <li><time>09:00</time><div><strong>Arrival, registration &amp; welcome</strong><p>Participant check-in, accessibility support and orientation.</p></div></li>
+          <li><time>09:30</time><div><strong>Opening &amp; youth video reflections</strong><p>Welcome remarks, programme overview and selected youth submissions, subject to consent.</p></div></li>
+          <li><time>10:00</time><div><strong>National Youth Fireside Conversation</strong><p>Moderated candidate conversation, subject to confirmation and availability.</p></div></li>
+          <li><time>11:00</time><div><strong>Panel: jobs, education &amp; democracy</strong><p>Facilitated discussion with time for diverse perspectives.</p></div></li>
+          <li><time>12:00</time><div><strong>Audience questions &amp; responses</strong><p>Moderated Q&amp;A, with accessible ways to contribute.</p></div></li>
+          <li><time>13:00</time><div><strong>Networking &amp; cultural performances</strong><p>Informal connections and proposed performances by local artists.</p></div></li>
+          <li><time>14:00</time><div><strong>Reflections, close &amp; next steps</strong><p>Participant reflections and information about the post-event report.</p></div></li>
+        </ol>
+      </section>
+      <section class="campaign-section campaign-split" id="youth-registration">
+        <div class="registration-info"><span class="eyebrow eyebrow-dark">Registration information</span><h2>Registration is not open.</h2><p>Registration details will be shared here only after the date, venue, access arrangements and privacy notice are confirmed. No personal information is collected by this demonstration.</p><div class="status-chip"><span></span>Awaiting confirmed event details</div><p class="small-print">Any future registration process should explain what information is needed, how it will be used, and how to request its removal.</p></div>
+        <div class="budget-card"><span class="budget-icon" aria-hidden="true">₦</span><span class="eyebrow eyebrow-dark">Planning &amp; budget</span><strong class="budget-amount">₦11m–₦16m</strong><span class="budget-label">Proposed event budget range</span><p>Estimate only. Figures are pending supplier quotations and approval; this is not a confirmed or committed budget.</p><a href="#youth-media">See media &amp; reporting plan <span aria-hidden="true">→</span></a></div>
+      </section>
+      <section class="campaign-section" id="youth-media">
+        <div class="section-head"><div><span class="eyebrow eyebrow-dark">Event media &amp; post-event report</span><h2>Document the event responsibly.</h2><p>No event has taken place and no event media or report is available yet.</p></div></div>
+        <div class="media-report-grid">
+          <article class="media-placeholder"><div class="media-art media-art-youth" aria-hidden="true"><span>✦</span></div><div><span class="illustrative-tag">Planned section · no media yet</span><h3>Event photos &amp; highlights</h3><p>Photos, video and participant quotations may be added after the event, with appropriate consent. No sample attendees or event images are presented as real.</p></div></article>
+          <article class="report-placeholder"><span class="report-icon" aria-hidden="true">▧</span><div><span class="illustrative-tag">Planned section · no report yet</span><h3>Post-event report</h3><p>A future report could summarize themes, attendance against the target, feedback and next steps. Any figures and stories will be published only after verification.</p></div></article>
+        </div>
+      </section>
+    </section>
+
+    <section class="view campaign-view" id="view-rep-your-hood" data-title="Rep Your Hood — I Am Nigerian Challenge">
+      <div class="campaign-hero campaign-hero-rep">
+        <div class="campaign-hero-copy"><span class="eyebrow eyebrow-light">A nationwide talent &amp; opportunity challenge · concept proposal</span><h1>Rep Your Hood.<br><em>I Am Nigerian.</em></h1><p class="campaign-tagline">Discovering Talent. Creating Opportunity.</p><p>A proposed challenge celebrating community talent and connecting people with opportunities supplied by verified partners.</p><div class="hero-actions"><a class="button button-gold" href="#rep-pillars">Explore the 10 pillars <span aria-hidden="true">↓</span></a><a class="button button-glass" href="#rep-information">How opportunities work</a></div></div>
+        <div class="campaign-hero-art rep-hero-art" aria-hidden="true"><span class="rep-map-line"></span><span class="rep-map-word">REP<br>YOUR<br>HOOD</span><span class="rep-map-dots">● &nbsp; ● &nbsp; ● &nbsp; ●</span></div>
+      </div>
+      <p class="campaign-demo-note"><strong>Illustrative concept demonstration.</strong> No opportunity, partner, ambassador, mural location or beneficiary has been confirmed. This is not an official campaign platform.</p>
+      <section class="campaign-section" id="rep-pillars">
+        <div class="section-head"><div><span class="eyebrow eyebrow-dark">Ten opportunity pillars</span><h2>Talent has more than one path.</h2><p>Proposed areas for verified partner opportunities, information and applications.</p></div></div>
+        <ol class="pillar-grid">
+          <li><span>01</span><strong>Scholarships</strong><i aria-hidden="true">▤</i></li><li><span>02</span><strong>Jobs</strong><i aria-hidden="true">↗</i></li>
+          <li><span>03</span><strong>Entrepreneurship</strong><i aria-hidden="true">◇</i></li><li><span>04</span><strong>Skills Training</strong><i aria-hidden="true">✳</i></li>
+          <li><span>05</span><strong>Creative Arts</strong><i aria-hidden="true">✦</i></li><li><span>06</span><strong>Tech / Digital</strong><i aria-hidden="true">⌘</i></li>
+          <li><span>07</span><strong>Agriculture</strong><i aria-hidden="true">❋</i></li><li><span>08</span><strong>Sports</strong><i aria-hidden="true">◎</i></li>
+          <li><span>09</span><strong>Mentorship</strong><i aria-hidden="true">◉</i></li><li><span>10</span><strong>Special Support</strong><i aria-hidden="true">♡</i></li>
+        </ol>
+      </section>
+      <section class="campaign-section">
+        <div class="section-head"><div><span class="eyebrow eyebrow-dark">Weekly opportunity themes</span><h2>A proposed ten-week journey.</h2><p>Illustrative sequence only. No application windows or opportunities are currently open.</p></div><span class="illustrative-tag">Proposed weekly themes</span></div>
+        <ol class="weekly-themes">
+          <li><span>Week 01</span><strong>Scholarships &amp; learning</strong></li><li><span>Week 02</span><strong>Jobs &amp; careers</strong></li><li><span>Week 03</span><strong>Entrepreneurship</strong></li><li><span>Week 04</span><strong>Skills training</strong></li><li><span>Week 05</span><strong>Creative arts</strong></li><li><span>Week 06</span><strong>Tech &amp; digital</strong></li><li><span>Week 07</span><strong>Agriculture</strong></li><li><span>Week 08</span><strong>Sports</strong></li><li><span>Week 09</span><strong>Mentorship</strong></li><li><span>Week 10</span><strong>Special support</strong></li>
+        </ol>
+        <div class="hashtag-row" aria-label="Challenge hashtags"><span>#RepYourHood</span><span>#IAmNigerian</span><span>#TheNigerianDream</span></div>
+      </section>
+      <section class="campaign-section campaign-story-grid">
+        <article class="campaign-story-card"><div class="story-visual story-visual-ambassadors" aria-hidden="true"><span>✦</span></div><div><span class="eyebrow eyebrow-dark">Influencer ambassadors</span><h2>Amplify local talent.</h2><p>Proposed ambassadors would explain the challenge, share verified opportunities and spotlight participant creativity. No ambassadors are appointed or confirmed.</p></div></article>
+        <article class="campaign-story-card"><div class="story-visual story-visual-murals" aria-hidden="true"><span>▧</span></div><div><span class="eyebrow eyebrow-dark">Public art murals</span><h2>Four cities. Local stories.</h2><p>The concept proposes public art murals in four cities. Cities, artists, permissions and timelines remain to be selected and confirmed.</p></div></article>
+      </section>
+      <section class="campaign-section" id="rep-information">
+        <div class="section-head"><div><span class="eyebrow eyebrow-dark">Verified partner opportunities</span><h2>Clear information before anyone applies.</h2><p>Opportunity values and terms are negotiated separately with partners and are not part of the campaign budget estimate.</p></div></div>
+        <div class="opportunity-info-grid">
+          <article class="opportunity-info-card"><span aria-hidden="true">✓</span><h3>Partner-verified listings only</h3><p>Each listing should identify the supplying partner, opportunity, eligibility, value or support, closing date and a safe application route. No partners or listings have been confirmed for this demonstration.</p></article>
+          <article class="opportunity-info-card"><span aria-hidden="true">⚖</span><h3>Published, fair selection criteria</h3><p>Criteria must be shared before applications open, relevant to the specific opportunity, applied consistently and accompanied by a clear selection and notification process.</p></article>
+          <article class="opportunity-info-card"><span aria-hidden="true">♡</span><h3>Privacy &amp; access</h3><p>Only information needed for a published opportunity should be requested. Political affiliation is never a condition for accessing opportunities; reasonable access needs should be considered.</p></article>
+        </div>
+        <div class="opportunity-status-panel"><div><span class="status-chip"><span></span>No verified opportunities published</span><h3>Applications are not open in this demonstration.</h3><p>Opportunity information and application links will appear here only after partner verification and publication of eligibility and selection criteria. This programme does not promise cash giveaways.</p></div><span class="opportunity-status-icon" aria-hidden="true">↗</span></div>
+      </section>
+      <section class="campaign-section campaign-split">
+        <div class="beneficiary-section"><span class="eyebrow eyebrow-dark">Beneficiary stories</span><h2>Real stories, shared with care.</h2><p>No beneficiaries or stories have been confirmed. Future stories will be verified and shared only with informed consent; no illustrative person or outcome is presented as real.</p><div class="story-placeholder"><span aria-hidden="true">✦</span><div><strong>Story gallery planned</strong><small>Published stories will include consent and verification details.</small></div></div></div>
+        <div class="budget-card rep-budget"><span class="budget-icon" aria-hidden="true">₦</span><span class="eyebrow eyebrow-dark">Campaign planning &amp; budget</span><strong class="budget-amount">₦19m–₦29m</strong><span class="budget-label">Proposed campaign budget estimate</span><p>Estimate only; subject to quotations and approval. Opportunity values are negotiated separately with partners.</p></div>
+      </section>
+      <section class="campaign-section rep-rules">
+        <div><span class="eyebrow eyebrow-dark">Entry rules &amp; fair selection</span><h2>Clear rules. Equal access.</h2><p>Final entry rules must be published before the challenge opens. The demonstration does not collect entries or personal information.</p></div>
+        <ol><li>Entry requirements and any age, location or eligibility limits will be stated on each verified listing before applications open.</li><li>Only the published opportunity-specific criteria will be used to assess eligible applications.</li><li>Political affiliation is not required and will not influence access or selection.</li><li>Selection steps, decision dates, notification method and any review contact will be made clear in advance.</li><li>Only necessary information will be requested and handled according to the published privacy notice.</li><li>No fee, cash prize or guaranteed outcome is promised by this campaign demonstration.</li></ol>
+      </section>
+      <section class="campaign-section hashtag-banner">
+        <div><span class="eyebrow eyebrow-light">Join the conversation</span><h2>Rep your hood. Share your dream.</h2><p>Challenge hashtags for a future campaign launch. No entry collection is active.</p></div><div class="hashtag-row"><span>#RepYourHood</span><span>#IAmNigerian</span><span>#TheNigerianDream</span></div>
+      </section>
     </section>
 
     <section class="view" id="view-conversation" data-title="The Conversation">

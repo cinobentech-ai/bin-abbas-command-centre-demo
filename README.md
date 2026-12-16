@@ -2,6 +2,8 @@
 
 A mobile-friendly youth and community hub with five Youth O’Clock priority programmes: The Conversation, The Meet-up, Skills & Opportunities, Community Action, and Women’s Safety & Support. It also includes event registration, community activities, source-attributed news, policy information, a state directory and administrator publishing tools.
 
+The home page also features two proposed programme concepts: **Youth O’Clock — It’s Our Time**, a National Youth Fireside Conversation, and **Rep Your Hood — I Am Nigerian Challenge**. Their dedicated pages provide illustrative event and campaign plans, proposed budgets, transparent participation information and clear notices wherever dates, partners, opportunities or other details remain unconfirmed. The opportunity challenge does not promise cash giveaways and does not condition access on political affiliation.
+
 The public site works on GitHub Pages as a clearly labelled demonstration. Until a Supabase project is configured, listings are illustrative, statistics remain unavailable, form submissions are disabled, and the admin panel is read-only. The static demo does not collect or transmit personal information.
 
 ## Set up the live backend
