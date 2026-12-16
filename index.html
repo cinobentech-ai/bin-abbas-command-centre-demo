@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Independent concept demonstration by Cinoben Digitech – Bin Abbas Digital Campaign Command Centre (sample data only)" />
+  <title>Bin Abbas Digital Campaign Command Centre | Cinoben Digitech – Independent Concept</title>
+  <style>
+    :root {
+      --charcoal: #1a1a1a;
+      --charcoal-2: #252525;
+      --charcoal-3: #2e2e2e;
+      --cream: #f5f0e6;
+      --cream-dim: #d9d2c5;
+      --gold: #c9a227;
+      --gold-hover: #e0b83a;
+      --gold-dim: #a8861f;
+      --border: #3a3a3a;
+      --success: #4caf50;
+      --warning: #ff9800;
+      --info: #42a5f5;
+      --danger: #ef5350;
+      --radius: 10px;
+      --shadow: 0 4px 20px rgba(0,0,0,0.35);
+      --font: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font);
+      background: var(--charcoal);
+      color: var(--cream);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ========== DISCLAIMER BANNER ========== */
+    .disclaimer-banner {
+      background: #2a2200;
+      border-bottom: 2px solid var(--gold);
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      text-align: center;
+      color: var(--cream);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .disclaimer-banner strong { color: var(--gold); }
+
+    /* ========== LAYOUT ========== */
+    .app {
+      display: flex;
+      min-height: calc(100vh - 48px);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: var(--charcoal-2);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    .brand {
+      padding: 22px 18px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-logo {
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.25;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--cream-dim);
+      margin-top: 4px;
+    }
+
+    .nav {
+      flex: 1;
+      padding: 12px 10px;
+      overflow-y: auto;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      color: var(--cream-dim);
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+    .nav-item:hover {
+      background: var(--charcoal-3);
+      color: var(--cream);
+    }
+    .nav-item.active {
+      background: rgba(201, 162, 39, 0.12);
+      color: var(--gold);
+      border-color: rgba(201, 162, 39, 0.35);
+      font-weight: 600;
+    }
+    .nav-icon {
+      width: 22px;
+      text-align: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.7rem;
+      color: var(--cream-dim);
+      text-align: center;
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: var(--charcoal);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--charcoal-2);
+      gap: 12px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--cream);
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+    .page-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .sample-badge {
+      background: rgba(201, 162, 39, 0.15);
+      color: var(--gold);
+      font-size: 0.7rem;
+      padding: 3px 9px;
+      border-radius: 20px;
+      border: 1px solid rgba(201, 162, 39, 0.4);
+      white-space: nowrap;
+    }
+
+    .content {
+      flex: 1;
+      padding: 20px 22px 40px;
+      overflow-y: auto;
+    }
+
+    /* Cards & grid */
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .card {
+      background: var(--charcoal-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+    .card-sub {
+      font-size: 0.75rem;
+      color: var(--cream-dim);
+      margin-top: 2px;
+    }
+
+    .stat-value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--cream-dim);
+      margin-top: 4px;
+    }
+    .stat-change {
+      font-size: 0.72rem;
+      margin-top: 6px;
+    }
+    .up { color: var(--success); }
+    .down { color: var(--danger); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      background: var(--charcoal-3);
+      color: var(--gold);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--cream-dim);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .badge-active { background: rgba(76,175,80,0.15); color: var(--success); }
+    .badge-pending { background: rgba(255,152,0,0.15); color: var(--warning); }
+    .badge-info { background: rgba(66,165,245,0.15); color: var(--info); }
+    .badge-muted { background: rgba(255,255,255,0.08); color: var(--cream-dim); }
+
+    /* Forms (demo only) */
+    .form-group {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--cream-dim);
+      margin-bottom: 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--charcoal);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--cream);
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    textarea { resize: vertical; min-height: 90px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #1a1a1a;
+    }
+    .btn-gold:hover { background: var(--gold-hover); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--cream);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-sm { padding: 6px 12px; font-size: 0.78rem; }
+
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.25s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .alert {
+      background: rgba(201, 162, 39, 0.08);
+      border: 1px solid rgba(201, 162, 39, 0.3);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      color: var(--cream-dim);
+      margin-bottom: 18px;
+    }
+    .alert strong { color: var(--gold); }
+
+    .empty-note {
+      text-align: center;
+      padding: 30px 16px;
+      color: var(--cream-dim);
+      font-size: 0.9rem;
+    }
+
+    /* Mobile overlay */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 90;
+    }
+    .overlay.show { display: block; }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1100px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 48px;
+        bottom: 0;
+        z-index: 100;
+        transform: translateX(-100%);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .menu-toggle { display: flex; align-items: center; justify-content: center; }
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .content { padding: 16px 14px 30px; }
+      .topbar { padding: 12px 14px; }
+      .page-title { font-size: 1rem; }
+    }
+
+    @media (max-width: 480px) {
+      .disclaimer-banner { font-size: 0.75rem; padding: 8px 12px; }
+      .stat-value { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Persistent Disclaimer -->
+  <div class="disclaimer-banner">
+    <strong>INDEPENDENT CONCEPT DEMONSTRATION</strong> by Cinoben Digitech.
+    Not an official campaign platform and not affiliated with or endorsed by the candidate or ADP.
+    All data shown is <strong>illustrative / sample only</strong>.
+  </div>
+
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">Cinoben Digitech</div>
+        <div class="brand-title">Bin Abbas Digital<br>Campaign Command Centre</div>
+        <div class="brand-sub">Independent concept • Sample data only</div>
+      </div>
+
+      <nav class="nav">
+        <div class="nav-item active" data-section="overview" onclick="showSection('overview')">
+          <span class="nav-icon">◉</span> National Overview
+        </div>
+        <div class="nav-item" data-section="structures" onclick="showSection('structures')">
+          <span class="nav-icon">☰</span> State &amp; LGA Structures
+        </div>
+        <div class="nav-item" data-section="coordinators" onclick="showSection('coordinators')">
+          <span class="nav-icon">◎</span> Coordinators &amp; Volunteers
+        </div>
+        <div class="nav-item" data-section="activities" onclick="showSection('activities')">
+          <span class="nav-icon">✦</span> Campaign Activities
+        </div>
+        <div class="nav-item" data-section="citizens" onclick="showSection('citizens')">
+          <span class="nav-icon">✉</span> Citizens’ Voice
+        </div>
+        <div class="nav-item" data-section="reports" onclick="showSection('reports')">
+          <span class="nav-icon">▣</span> Reports &amp; Insights
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        Prepared by Cinoben Digitech<br>
+        Concept demonstration only
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Menu">☰</button>
+          <div class="page-title" id="pageTitle">National Overview</div>
+        </div>
+        <span class="sample-badge">SAMPLE DATA ONLY</span>
+      </header>
+
+      <div class="content">
+
+        <!-- ========== 01 NATIONAL OVERVIEW ========== -->
+        <section class="section active" id="overview">
+          <div class="alert">
+            <strong>Concept note:</strong> This is a high-level operational view for demonstration. All numbers and names are fictional and for illustration only.
+          </div>
+
+          <div class="grid grid-4" style="margin-bottom:20px;">
+            <div class="card">
+              <div class="stat-value">36 + FCT</div>
+              <div class="stat-label">States / Territory Coverage</div>
+              <div class="stat-change up">▲ Sample coverage target</div>
+            </div>
+            <div class="card">
+              <div class="stat-value">2,847</div>
+              <div class="stat-label">Registered Volunteers (Sample)</div>
+              <div class="stat-change up">▲ +124 this week (illustrative)</div>
+            </div>
+            <div class="card">
+              <div class="stat-value">412</div>
+              <div class="stat-label">Campaign Activities Logged</div>
+              <div class="stat-change up">▲ +38 this month (sample)</div>
+            </div>
+            <div class="card">
+              <div class="stat-value">189</div>
+              <div class="stat-label">Citizen Submissions</div>
+              <div class="stat-change">Pending review: 27 (demo)</div>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Recent Activity Feed (Sample)</div>
+                  <div class="card-sub">Illustrative entries only</div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Activity</th>
+                      <th>Location</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>14 Dec</td>
+                      <td>Ward coordination meeting</td>
+                      <td>Kano Municipal</td>
+                      <td><span class="badge badge-active">Completed</span></td>
+                    </tr>
+                    <tr>
+                      <td>13 Dec</td>
+                      <td>Volunteer onboarding</td>
+                      <td>FCT – Gwagwalada</td>
+                      <td><span class="badge badge-active">Completed</span></td>
+                    </tr>
+                    <tr>
+                      <td>12 Dec</td>
+                      <td>Community outreach</td>
+                      <td>Lagos – Ikeja</td>
+                      <td><span class="badge badge-pending">Scheduled</span></td>
+                    </tr>
+                    <tr>
+                      <td>11 Dec</td>
+                      <td>Structure verification</td>
+                      <td>Rivers – Port Harcourt</td>
+                      <td><span class="badge badge-active">Completed</span></td>
+                    </tr>
+                    <tr>
+                      <td>10 Dec</td>
+                      <td>Citizen feedback review</td>
+                      <td>National</td>
+                      <td><span class="badge badge-info">In progress</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Coverage Snapshot (Sample)</div>
+                  <div class="card-sub">Illustrative state readiness</div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Zone</th>
+                      <th>States</th>
+                      <th>Coordinators</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>North-West</td>
+                      <td>7</td>
+                      <td>142</td>
+                      <td><span class="badge badge-active">Active</span></td>
+                    </tr>
+                    <tr>
+                      <td>North-East</td>
+                      <td>6</td>
+                      <td>98</td>
+                      <td><span class="badge badge-active">Active</span></td>
+                    </tr>
+                    <tr>
+                      <td>North-Central</td>
+                      <td>6 + FCT</td>
+                      <td>121</td>
+                      <td><span class="badge badge-active">Active</span></td>
+                    </tr>
+                    <tr>
+                      <td>South-West</td>
+                      <td>6</td>
+                      <td>156</td>
+                      <td><span class="badge badge-active">Active</span></td>
+                    </tr>
+                    <tr>
+                      <td>South-East</td>
+                      <td>5</td>
+                      <td>87</td>
+                      <td><span class="badge badge-pending">Building</span></td>
+                    </tr>
+                    <tr>
+                      <td>South-South</td>
+                      <td>6</td>
+                      <td>104</td>
+                      <td><span class="badge badge-active">Active</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 02 STATE & LGA STRUCTURES ========== -->
+        <section class="section" id="structures">
+          <div class="alert">
+            <strong>Sample data only.</strong> Structure records shown are fictional and for demonstration of directory layout.
+          </div>
+
+          <div class="card" style="margin-bottom:18px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Administrative Structure Directory</div>
+                <div class="card-sub">State → LGA → Ward hierarchy (illustrative)</div>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="alert('Demo only – no real records are created.')">+ Add Structure (Demo)</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>State / FCT</th>
+                    <th>LGAs</th>
+                    <th>Wards (Sample)</th>
+                    <th>Polling Units (Est.)</th>
+                    <th>Structure Lead</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Kano</td>
+                    <td>44</td>
+                    <td>484</td>
+                    <td>~5,000</td>
+                    <td>A. Musa (Sample)</td>
+                    <td><span class="badge badge-active">Verified</span></td>
+                  </tr>
+                  <tr>
+                    <td>FCT Abuja</td>
+                    <td>6</td>
+                    <td>62</td>
+                    <td>~1,200</td>
+                    <td>C. Okeke (Sample)</td>
+                    <td><span class="badge badge-active">Verified</span></td>
+                  </tr>
+                  <tr>
+                    <td>Lagos</td>
+                    <td>20</td>
+                    <td>245</td>
+                    <td>~4,800</td>
+                    <td>B. Adeyemi (Sample)</td>
+                    <td><span class="badge badge-active">Verified</span></td>
+                  </tr>
+                  <tr>
+                    <td>Rivers</td>
+                    <td>23</td>
+                    <td>319</td>
+                    <td>~3,100</td>
+                    <td>D. Hart (Sample)</td>
+                    <td><span class="badge badge-pending">In progress</span></td>
+                  </tr>
+                  <tr>
+                    <td>Kaduna</td>
+                    <td>23</td>
+                    <td>255</td>
+                    <td>~2,900</td>
+                    <td>E. Bello (Sample)</td>
+                    <td><span class="badge badge-active">Verified</span></td>
+                  </tr>
+                  <tr>
+                    <td>Enugu</td>
+                    <td>17</td>
+                    <td>260</td>
+                    <td>~2,100</td>
+                    <td>F. Nwosu (Sample)</td>
+                    <td><span class="badge badge-pending">Building</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:12px;">Quick Filter (Demo)</div>
+              <div class="form-group">
+                <label>Select State (Sample list)</label>
+                <select id="stateFilter">
+                  <option>All States (Sample)</option>
+                  <option>Kano</option>
+                  <option>FCT Abuja</option>
+                  <option>Lagos</option>
+                  <option>Rivers</option>
+                  <option>Kaduna</option>
+                  <option>Enugu</option>
+                </select>
+              </div>
+              <button class="btn btn-gold" onclick="alert('Filter applied for demonstration only. No live data is queried.')">Apply Filter</button>
+            </div>
+            <div class="card">
+              <div class="card-title" style="margin-bottom:12px;">Structure Notes</div>
+              <p style="font-size:0.85rem;color:var(--cream-dim);">
+                In a production system this section would allow authorised users to maintain hierarchical records
+                (State → LGA → Ward → Polling Unit) with clear reporting lines. This demonstration contains
+                only static illustrative rows.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 03 COORDINATORS & VOLUNTEERS ========== -->
+        <section class="section" id="coordinators">
+          <div class="alert">
+            <strong>Sample directory only.</strong> Names and contact details are fictional. No real personal data is stored or collected.
+          </div>
+
+          <div class="grid grid-4" style="margin-bottom:20px;">
+            <div class="card">
+              <div class="stat-value">312</div>
+              <div class="stat-label">Coordinators (Sample)</div>
+            </div>
+            <div class="card">
+              <div class="stat-value">2,535</div>
+              <div class="stat-label">Volunteers (Sample)</div>
+            </div>
+            <div class="card">
+              <div class="stat-value">48</div>
+              <div class="stat-label">Pending Approvals</div>
+            </div>
+            <div class="card">
+              <div class="stat-value">19</div>
+              <div class="stat-label">States Fully Staffed</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Coordinator &amp; Volunteer Directory (Illustrative)</div>
+                <div class="card-sub">Role-based view demonstration</div>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="alert('Registration form is for demonstration only. No data is saved.')">+ Register (Demo)</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name (Sample)</th>
+                    <th>Role</th>
+                    <th>State / LGA</th>
+                    <th>Assigned Area</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Amina Yusuf</td>
+                    <td>State Coordinator</td>
+                    <td>Kano</td>
+                    <td>Statewide</td>
+                    <td><span class="badge badge-active">Active</span></td>
+                    <td><button class="btn btn-outline btn-sm" onclick="alert('View profile – demo only')">View</button></td>
+                  </tr>
+                  <tr>
+                    <td>Chinedu Okoro</td>
+                    <td>LGA Coordinator</td>
+                    <td>FCT – AMAC</td>
+                    <td>Abuja Municipal</td>
+                    <td><span class="badge badge-active">Active</span></td>
+                    <td><button class="btn btn-outline btn-sm" onclick="alert('View profile – demo only')">View</button></td>
+                  </tr>
+                  <tr>
+                    <td>Fatima Bello</td>
+                    <td>Ward Coordinator</td>
+                    <td>Kaduna – Zaria</td>
+                    <td>Zaria Ward 4</td>
+                    <td><span class="badge badge-active">Active</span></td>
+                    <td><button class="btn btn-outline btn-sm" onclick="alert('View profile – demo only')">View</button></td>
+                  </tr>
+                  <tr>
+                    <td>Tunde Adewale</td>
+                    <td>Volunteer</td>
+                    <td>Lagos – Ikeja</td>
+                    <td>Field Team B</td>
+                    <td><span class="badge badge-pending">Pending</span></td>
+                    <td><button class="btn btn-outline btn-sm" onclick="alert('View profile – demo only')">View</button></td>
+                  </tr>
+                  <tr>
+                    <td>Grace Eze</td>
+                    <td>LGA Coordinator</td>
+                    <td>Enugu – Nsukka</td>
+                    <td>Nsukka</td>
+                    <td><span class="badge badge-active">Active</span></td>
+                    <td><button class="btn btn-outline btn-sm" onclick="alert('View profile – demo only')">View</button></td>
+                  </tr>
+                  <tr>
+                    <td>Ibrahim Sani</td>
+                    <td>Volunteer Lead</td>
+                    <td>Rivers – Obio-Akpor</td>
+                    <td>Team Delta</td>
+                    <td><span class="badge badge-info">Onboarding</span></td>
+                    <td><button class="btn btn-outline btn-sm" onclick="alert('View profile – demo only')">View</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 04 CAMPAIGN ACTIVITIES ========== -->
+        <section class="section" id="activities">
+          <div class="alert">
+            <strong>Illustrative activity log.</strong> Events and reports shown are fictional examples for demonstration purposes.
+          </div>
+
+          <div class="card" style="margin-bottom:18px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Campaign Activity Register</div>
+                <div class="card-sub">Meetings, outreach, engagements (sample)</div>
+              </div>
+              <button class="btn btn-gold btn-sm" onclick="alert('Activity form is for demonstration only. Nothing is saved to any server.')">+ Log Activity (Demo)</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Activity Type</th>
+                    <th>Location</th>
+                    <th>Responsible Team</th>
+                    <th>Attendees (Est.)</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>15 Dec 2026</td>
+                    <td>Town Hall</td>
+                    <td>Kano – Nasarawa</td>
+                    <td>State Team NW</td>
+                    <td>180</td>
+                    <td><span class="badge badge-pending">Scheduled</span></td>
+                  </tr>
+                  <tr>
+                    <td>14 Dec 2026</td>
+                    <td>Volunteer Training</td>
+                    <td>FCT – Wuse</td>
+                    <td>National Ops</td>
+                    <td>45</td>
+                    <td><span class="badge badge-active">Completed</span></td>
+                  </tr>
+                  <tr>
+                    <td>13 Dec 2026</td>
+                    <td>Community Outreach</td>
+                    <td>Lagos – Agege</td>
+                    <td>SW Field Team</td>
+                    <td>220</td>
+                    <td><span class="badge badge-active">Completed</span></td>
+                  </tr>
+                  <tr>
+                    <td>12 Dec 2026</td>
+                    <td>Coordinator Meeting</td>
+                    <td>Port Harcourt</td>
+                    <td>SS Leadership</td>
+                    <td>28</td>
+                    <td><span class="badge badge-active">Completed</span></td>
+                  </tr>
+                  <tr>
+                    <td>11 Dec 2026</td>
+                    <td>Ward Sensitisation</td>
+                    <td>Kaduna – Chikun</td>
+                    <td>Local Volunteers</td>
+                    <td>95</td>
+                    <td><span class="badge badge-active">Completed</span></td>
+                  </tr>
+                  <tr>
+                    <td>10 Dec 2026</td>
+                    <td>Media Engagement</td>
+                    <td>Abuja</td>
+                    <td>Communications</td>
+                    <td>12</td>
+                    <td><span class="badge badge-info">Report pending</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="margin-bottom:10px;">Sample Activity Report Preview</div>
+            <p style="font-size:0.85rem;color:var(--cream-dim);margin-bottom:12px;">
+              <strong style="color:var(--cream);">14 Dec – Volunteer Training (FCT)</strong><br>
+              Session covered onboarding procedures, code of conduct and reporting channels.
+              45 participants. Materials distributed. Follow-up scheduled for next week.
+              <br><em style="font-size:0.78rem;">(This is fictional sample text for demonstration.)</em>
+            </p>
+          </div>
+        </section>
+
+        <!-- ========== 05 CITIZENS’ VOICE ========== -->
+        <section class="section" id="citizens">
+          <div class="alert">
+            <strong>Public feedback channel – demonstration only.</strong>
+            The form below does not collect or transmit any personal information. Submissions are simulated locally in the browser.
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:14px;">Submit Community Feedback (Demo Form)</div>
+              <form id="citizenForm" onsubmit="return handleCitizenSubmit(event)">
+                <div class="form-group">
+                  <label>Category</label>
+                  <select required>
+                    <option value="">Select category…</option>
+                    <option>Infrastructure</option>
+                    <option>Education</option>
+                    <option>Healthcare</option>
+                    <option>Security</option>
+                    <option>Economy / Jobs</option>
+                    <option>Other suggestion</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Location (State / LGA – optional)</label>
+                  <input type="text" placeholder="e.g. Kano / Nassarawa (sample)" />
+                </div>
+                <div class="form-group">
+                  <label>Your message / priority</label>
+                  <textarea placeholder="Describe the community concern or suggestion…" required></textarea>
+                </div>
+                <div class="form-group">
+                  <label style="font-size:0.75rem;color:var(--cream-dim);">
+                    <input type="checkbox" required style="width:auto;margin-right:6px;" />
+                    I understand this is a demonstration form and no real data is stored or sent.
+                  </label>
+                </div>
+                <button type="submit" class="btn btn-gold">Submit (Demo Only)</button>
+              </form>
+              <div id="citizenSuccess" style="display:none;margin-top:14px;padding:12px;background:rgba(76,175,80,0.12);border-radius:8px;color:var(--success);font-size:0.85rem;">
+                ✓ Thank you. This was a local demonstration only. No information was transmitted or saved to any server.
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title" style="margin-bottom:12px;">Recent Submissions (Sample)</div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Category</th>
+                      <th>Location</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>#CV-0189</td>
+                      <td>Healthcare</td>
+                      <td>Kano</td>
+                      <td><span class="badge badge-pending">Under review</span></td>
+                    </tr>
+                    <tr>
+                      <td>#CV-0188</td>
+                      <td>Infrastructure</td>
+                      <td>Lagos</td>
+                      <td><span class="badge badge-info">Categorised</span></td>
+                    </tr>
+                    <tr>
+                      <td>#CV-0187</td>
+                      <td>Education</td>
+                      <td>FCT</td>
+                      <td><span class="badge badge-active">Closed</span></td>
+                    </tr>
+                    <tr>
+                      <td>#CV-0186</td>
+                      <td>Security</td>
+                      <td>Kaduna</td>
+                      <td><span class="badge badge-pending">Under review</span></td>
+                    </tr>
+                    <tr>
+                      <td>#CV-0185</td>
+                      <td>Economy</td>
+                      <td>Rivers</td>
+                      <td><span class="badge badge-info">Categorised</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="font-size:0.78rem;color:var(--cream-dim);margin-top:12px;">
+                In a real system, authorised staff would review, categorise and track these submissions.
+                Public reports would never expose personal details.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 06 REPORTS & INSIGHTS ========== -->
+        <section class="section" id="reports">
+          <div class="alert">
+            <strong>Operational summaries – sample data only.</strong>
+            Charts and figures are static illustrations for concept demonstration.
+          </div>
+
+          <div class="grid grid-3" style="margin-bottom:20px;">
+            <div class="card">
+              <div class="stat-value">87%</div>
+              <div class="stat-label">Structure Coverage (Sample)</div>
+              <div class="stat-change up">Target: 100% by next phase</div>
+            </div>
+            <div class="card">
+              <div class="stat-value">64%</div>
+              <div class="stat-label">Activity Reporting Rate</div>
+              <div class="stat-change">Illustrative weekly average</div>
+            </div>
+            <div class="card">
+              <div class="stat-value">27</div>
+              <div class="stat-label">Open Citizen Tickets</div>
+              <div class="stat-change">Demo queue</div>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:14px;">Activity Volume by Zone (Sample)</div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:4px;">
+                    <span>North-West</span><span>92</span>
+                  </div>
+                  <div style="height:8px;background:var(--charcoal);border-radius:4px;overflow:hidden;">
+                    <div style="width:92%;height:100%;background:var(--gold);"></div>
+                  </div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:4px;">
+                    <span>South-West</span><span>78</span>
+                  </div>
+                  <div style="height:8px;background:var(--charcoal);border-radius:4px;overflow:hidden;">
+                    <div style="width:78%;height:100%;background:var(--gold);"></div>
+                  </div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:4px;">
+                    <span>North-Central</span><span>71</span>
+                  </div>
+                  <div style="height:8px;background:var(--charcoal);border-radius:4px;overflow:hidden;">
+                    <div style="width:71%;height:100%;background:var(--gold);"></div>
+                  </div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:4px;">
+                    <span>South-South</span><span>65</span>
+                  </div>
+                  <div style="height:8px;background:var(--charcoal);border-radius:4px;overflow:hidden;">
+                    <div style="width:65%;height:100%;background:var(--gold);"></div>
+                  </div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:4px;">
+                    <span>North-East</span><span>54</span>
+                  </div>
+                  <div style="height:8px;background:var(--charcoal);border-radius:4px;overflow:hidden;">
+                    <div style="width:54%;height:100%;background:var(--gold);"></div>
+                  </div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:4px;">
+                    <span>South-East</span><span>48</span>
+                  </div>
+                  <div style="height:8px;background:var(--charcoal);border-radius:4px;overflow:hidden;">
+                    <div style="width:48%;height:100%;background:var(--gold);"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title" style="margin-bottom:12px;">Key Insights (Illustrative)</div>
+              <ul style="font-size:0.85rem;color:var(--cream-dim);padding-left:18px;line-height:1.7;">
+                <li>Strongest reporting consistency observed in North-West and South-West sample data.</li>
+                <li>South-East structure building remains the largest gap in this demonstration dataset.</li>
+                <li>Citizen submissions peak mid-week in the sample set.</li>
+                <li>Volunteer onboarding conversion is healthy in the fictional numbers shown.</li>
+                <li>All figures above are generated for concept illustration only.</li>
+              </ul>
+              <button class="btn btn-outline" style="margin-top:14px;" onclick="alert('Export is simulated. No real report file is generated in this demo.')">
+                Export Summary (Demo)
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /content -->
+    </div><!-- /main -->
+  </div><!-- /app -->
+
+  <script>
+    // Navigation
+    const titles = {
+      overview: 'National Overview',
+      structures: 'State & LGA Structures',
+      coordinators: 'Coordinators & Volunteers',
+      activities: 'Campaign Activities',
+      citizens: 'Citizens’ Voice',
+      reports: 'Reports & Insights'
+    };
+
+    function showSection(id) {
+      // Hide all sections
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      // Show target
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+
+      // Update nav
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.toggle('active', item.dataset.section === id);
+      });
+
+      // Update title
+      document.getElementById('pageTitle').textContent = titles[id] || id;
+
+      // Close mobile sidebar
+      closeSidebar();
+
+      // Scroll content to top
+      document.querySelector('.content').scrollTop = 0;
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('overlay');
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('show');
+    }
+
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('overlay').classList.remove('show');
+    }
+
+    // Citizen form – purely local demo
+    function handleCitizenSubmit(e) {
+      e.preventDefault();
+      document.getElementById('citizenForm').style.display = 'none';
+      document.getElementById('citizenSuccess').style.display = 'block';
+      // Reset after a few seconds so user can try again
+      setTimeout(() => {
+        document.getElementById('citizenForm').reset();
+        document.getElementById('citizenForm').style.display = 'block';
+        document.getElementById('citizenSuccess').style.display = 'none';
+      }, 4500);
+      return false;
+    }
+
+    // Keyboard accessibility – close sidebar on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeSidebar();
+    });
+  </script>
+</body>
+</html>
